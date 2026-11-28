@@ -71,6 +71,18 @@ section{padding:clamp(60px,9vw,110px) 0}
 .bcard img{width:120px;align-self:center;border-radius:12px;flex:none;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .bcard small{color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
 .bcard h3{margin:4px 0 6px;font-size:26px;color:var(--pur)}.bcard p{margin:0;font-size:15px;color:var(--mut)}
+/* trail */
+.trail{position:relative;display:grid;gap:22px;margin-top:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+@media(min-width:900px){.trail::before{content:"";position:absolute;left:4%;right:4%;top:28px;height:2px;background:linear-gradient(90deg,var(--line),var(--gold))}}
+.lvl{position:relative}
+.dot{width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--gold);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:26px;color:var(--pur);position:relative;z-index:1}
+.lvl:last-child .dot{background:var(--gold);color:#2a1640}
+.lvl .when{font-size:14px;font-weight:600;color:var(--gold);margin:16px 0 2px;text-transform:uppercase;letter-spacing:.08em}
+.lvl h3{color:var(--pur);margin-bottom:6px}.lvl p{color:var(--mut);font-size:15.5px;margin:0 0 12px}
+.gate{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff;color:var(--pur)}
+.gate::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--gold)}
+.certb{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:20px 24px;border-radius:20px;background:linear-gradient(160deg,#1a0b26,#3b1a5a);color:#fff}
+.certb b{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--gold2)}.certb span{color:#ddd0e8}
 /* steps */
 .steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:34px;counter-reset:s}
 .step{border:1px solid var(--line);border-radius:22px;padding:24px;background:#fff;counter-increment:s;position:relative}
@@ -197,6 +209,20 @@ footer a{color:#fff}
  </div>
 </section>
 
+<section class="lil" id="trilha">
+ <div class="in">
+  <div class="center"><p class="eyebrow">Trilha de aprendizado</p><h2>Seis meses, quatro níveis, um caminho claro.</h2>
+  <p class="sub">Você só sobe de nível quando está pronto. Em cada etapa, envia um vídeo de prova, recebe o retorno da Keila e avança com segurança.</p></div>
+  <div class="trail">
+   <div class="lvl"><div class="dot">0</div><div class="when">Semanas 1 e 2</div><h3>Raiz</h3><p>Diagnóstico da sua voz, rotina de treino e o Devocional do Cantor.</p><span class="gate">Vídeo de diagnóstico</span></div>
+   <div class="lvl"><div class="dot">1</div><div class="when">Meses 1 e 2</div><h3>Base</h3><p>Respiração, apoio, registros, afinação e saúde vocal.</p><span class="gate">Prova de Base</span></div>
+   <div class="lvl"><div class="dot">2</div><div class="when">Meses 3 e 4</div><h3>Divisão vocal</h3><p>Tônica, terça e quinta, cantar em naipes e ouvir o grupo.</p><span class="gate">Prova de Divisão</span></div>
+   <div class="lvl"><div class="dot">3</div><div class="when">Meses 5 e 6</div><h3>Altar</h3><p>Interpretação, repertório, condução de louvor e liderança de equipe.</p><span class="gate">Prova final</span></div>
+  </div>
+  <div class="certb"><b>🎓 Certificado Mentoria Origem</b><span>para quem conclui a trilha e é aprovado na prova final.</span></div>
+ </div>
+</section>
+
 <section class="center">
  <div class="in">
   <p class="eyebrow">Como funciona</p>
@@ -259,6 +285,7 @@ footer a{color:#fff}
     <li>Encontros ao vivo toda quarta, às 20h, com gravação</li><li>Correções da sua voz</li>
     <li>Exercícios direcionados e acompanhamento</li>
     <li>Leila: atendente tira-dúvidas 24h com a metodologia da Keila</li>
+    <li>Trilha em 4 níveis com provas e certificado</li>
     <li>1 ano de acesso à plataforma</li>
     <li>App Devocional do Cantor (30 dias)</li>
     <li>Diário Vocal da Mentoria Origem</li>
