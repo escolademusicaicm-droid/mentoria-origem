@@ -104,6 +104,13 @@ dialog.ficha::backdrop{background:rgba(18,7,25,.7)}
 .ferr{color:#b5523b;font-size:14px;margin:12px 0 0;min-height:1em}
 .fnote{font-size:13.5px;color:var(--mut);margin:12px 0 0}
 .fbtn{width:100%;margin-top:18px}
+.hl{background:var(--gold);color:#2a1640}
+.hl .in{display:grid;gap:14px 30px;padding-top:22px;padding-bottom:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.hl b{display:block;font-size:17px;letter-spacing:.04em}.hl span{font-size:15px;line-height:1.45}
+.guar{display:flex;gap:16px;align-items:center;text-align:left;max-width:560px;margin:22px auto 0;padding:18px 20px;border:1.5px solid rgba(217,180,90,.6);border-radius:22px;color:#e6daf0}
+.seal{flex:none;width:76px;height:76px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;text-align:center;color:var(--gold2);line-height:1}
+.seal b{display:block;font-family:"Cormorant Garamond",serif;font-size:32px}.seal i{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.1em}
+.guar h3{color:#fff;font-size:24px;margin:0 0 4px}.guar p{margin:0;font-size:15px}
 /* steps */
 .steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:34px;counter-reset:s}
 .step{border:1px solid var(--line);border-radius:22px;padding:24px;background:#fff;counter-increment:s;position:relative}
@@ -167,11 +174,13 @@ footer a{color:#fff}
    <h1>A origem da sua voz começa com <i>direção</i>.</h1>
    <p class="lead">Você não precisa de mais vídeos. Precisa de alguém ouvindo a sua voz, corrigindo de perto e mostrando o caminho certo. Na Mentoria Origem, você não caminha sozinho.</p>
    <div class="row"><a class="btn" href="#oferta">Quero minha vaga na Mentoria</a><a class="btn ghost" href="#como">Como funciona</a></div>
-   <div class="proof"><span><b>+20 anos</b>ensinando canto</span><span><b>140 mil</b>seguidores no Instagram</span><span><b>6 meses</b>de acompanhamento</span><span><b>Quartas, 20h</b>encontros ao vivo</span></div>
+   <div class="proof"><span><b>+20 anos</b>ensinando canto</span><span><b>+5 mil</b>alunos</span><span><b>340 mil</b>seguidores no Instagram</span><span><b>Ao vivo</b>toda semana</span></div>
   </div>
   <div class="ph"><img src="keila.jpg" srcset="keila-640.jpg 640w, keila.jpg 1080w" sizes="(min-width:900px) 460px, 90vw" alt="Professora Keila Chrischner" width="1080" height="1010"></div>
  </div>
 </section>
+
+<div class="hl"><div class="in"><div><b>🔴 AULAS AO VIVO TODA SEMANA</b><span>Toda quarta, às 20h, com a Keila. Com gravação para quem não puder.</span></div><div><b>🎯 DIRETO AO PONTO</b><span>Sem enrolação: o que a sua voz precisa, do jeito que você vai aplicar no dia a dia.</span></div><div><b>🛡️ GARANTIA DE 7 DIAS</b><span>Entrou e sentiu que não é para você? Devolvemos 100%.</span></div></div></div>
 
 <section class="lil center">
  <div class="in">
@@ -289,7 +298,7 @@ footer a{color:#fff}
    <p class="eyebrow">Sua mentora</p>
    <h2>Keila Chrischner</h2>
    <p>Preparadora vocal há mais de 20 anos, criadora do Método VAC e fundadora do ICM, Instituto Chrischner de Música. Ensina cantores de todo o Brasil, principalmente quem serve no louvor, a cantar com técnica, percepção e coração.</p>
-   <p>No Instagram, mais de 140 mil pessoas acompanham seus conteúdos de técnica vocal e divisão de vozes.</p>
+   <p>Já são mais de 5 mil alunos, e no Instagram mais de 340 mil pessoas acompanham seus conteúdos de técnica vocal e divisão de vozes.</p>
    <p class="quote" style="margin:20px 0 0;font-size:30px;text-align:left">"Antes da técnica, vem o coração."</p>
   </div>
  </div>
@@ -303,10 +312,11 @@ footer a{color:#fff}
   <div class="price">
    <ul>
     <li>6 meses de mentoria em grupo com a Keila</li>
-    <li>Encontros ao vivo toda quarta, às 20h, com gravação</li><li>Correções da sua voz</li>
+    <li><b>Aulas AO VIVO toda semana</b> (quartas, 20h), com gravação</li><li>Correções da sua voz</li>
     <li>Exercícios direcionados e acompanhamento</li>
     <li>Leila: atendente tira-dúvidas 24h com a metodologia da Keila</li>
     <li>Trilha em 4 níveis com provas e certificado</li>
+    <li>Garantia de 7 dias</li>
     <li>1 ano de acesso à plataforma</li>
     <li>App Devocional do Cantor (30 dias)</li>
     <li>Diário Vocal da Mentoria Origem</li>
@@ -318,6 +328,7 @@ footer a{color:#fff}
    <button class="btn" type="button" data-ficha>Quero entrar na Mentoria Origem</button>
    <p class="safe">Antes do pagamento, você responde uma ficha rápida (1 minuto) para a Keila conhecer a sua voz.<br>🔒 Pagamento seguro pela plataforma · cartão, Pix ou boleto</p>
   </div>
+  <div class="guar"><div class="seal"><div><b>7</b><i>DIAS</i></div></div><div><h3>Garantia de 7 dias</h3><p>Entre, assista às primeiras aulas e participe do primeiro encontro ao vivo. Se em até 7 dias você sentir que a Origem não é para você, é só pedir e devolvemos 100% do valor pago.</p></div></div>
  </div>
 </section>
 
@@ -332,6 +343,8 @@ footer a{color:#fff}
    <details><summary>Quando começa?</summary><p>A Turma de Janeiro começa no dia 27 de janeiro.</p></details>
    <details><summary>Quais as formas de pagamento?</summary><p>Em até 12x de R$ 307,17 no cartão, ou R$ 2.970 à vista no Pix ou boleto, direto pela plataforma de pagamento.</p></details>
    <details><summary>E se eu tiver dúvida fora do horário da aula?</summary><p>Você tem a Leila, uma atendente tira-dúvidas disponível 24 horas, treinada com toda a metodologia da Keila. Ela te ajuda a qualquer hora, e as dúvidas mais profundas você leva para o encontro ao vivo.</p></details>
+   <details><summary>Tem garantia?</summary><p>Sim. Você tem 7 dias de garantia: se sentir que a Mentoria não é para você, é só pedir pelo contato que aparece na plataforma onde fez a compra e devolvemos 100% do valor pago.</p></details>
+   <details><summary>As aulas são ao vivo mesmo?</summary><p>Sim! Toda semana, às quartas, às 20h, ao vivo com a Keila. As aulas ficam gravadas para quem não puder assistir na hora.</p></details>
    <details><summary>Tenho outra dúvida</summary><p>Me chama no WhatsApp: <a href="https://wa.me/5515997822627?text=Oi%20Keila!%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20Mentoria%20Origem">(15) 99782-2627</a>.</p></details>
   </div>
  </div>
