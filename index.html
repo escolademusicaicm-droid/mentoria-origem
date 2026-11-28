@@ -83,6 +83,27 @@ section{padding:clamp(60px,9vw,110px) 0}
 .gate::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--gold)}
 .certb{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:20px 24px;border-radius:20px;background:linear-gradient(160deg,#1a0b26,#3b1a5a);color:#fff}
 .certb b{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--gold2)}.certb span{color:#ddd0e8}
+/* ficha */
+button.btn{border:0;cursor:pointer;font-family:inherit}
+dialog.ficha{border:0;border-radius:28px;padding:0;width:min(560px,94vw);max-height:92vh;color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.5)}
+dialog.ficha::backdrop{background:rgba(18,7,25,.7)}
+.fwrap{padding:26px 24px 24px;overflow:auto;max-height:92vh}
+.fhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.fhead h3{font-size:30px;color:var(--pur);margin:0}
+.fclose{background:var(--lil);border:0;border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer;flex:none;color:var(--pur)}
+.fstep{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px}
+.fq{margin:18px 0 0}.fq>b{display:block;margin-bottom:8px}
+.fq input[type=text],.fq input[type=tel],.fq textarea{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;font:inherit;font-size:16px;background:#fff}
+.fq textarea{min-height:80px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--lil2);border:1.5px solid var(--line);cursor:pointer;font-size:15px}
+.chips input:checked+span{background:var(--pur);color:#fff;border-color:var(--pur)}
+.chips input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.ferr{color:#b5523b;font-size:14px;margin:12px 0 0;min-height:1em}
+.fnote{font-size:13.5px;color:var(--mut);margin:12px 0 0}
+.fbtn{width:100%;margin-top:18px}
 /* steps */
 .steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:34px;counter-reset:s}
 .step{border:1px solid var(--line);border-radius:22px;padding:24px;background:#fff;counter-increment:s;position:relative}
@@ -146,7 +167,7 @@ footer a{color:#fff}
    <h1>A origem da sua voz começa com <i>direção</i>.</h1>
    <p class="lead">Você não precisa de mais vídeos. Precisa de alguém ouvindo a sua voz, corrigindo de perto e mostrando o caminho certo. Na Mentoria Origem, você não caminha sozinho.</p>
    <div class="row"><a class="btn" href="#oferta">Quero minha vaga na Mentoria</a><a class="btn ghost" href="#como">Como funciona</a></div>
-   <div class="proof"><span><b>+20 anos</b>ensinando canto</span><span><b>344 mil</b>seguidores no Instagram</span><span><b>6 meses</b>de acompanhamento</span><span><b>Quartas, 20h</b>encontros ao vivo</span></div>
+   <div class="proof"><span><b>+20 anos</b>ensinando canto</span><span><b>140 mil</b>seguidores no Instagram</span><span><b>6 meses</b>de acompanhamento</span><span><b>Quartas, 20h</b>encontros ao vivo</span></div>
   </div>
   <div class="ph"><img src="keila.jpg" srcset="keila-640.jpg 640w, keila.jpg 1080w" sizes="(min-width:900px) 460px, 90vw" alt="Professora Keila Chrischner" width="1080" height="1010"></div>
  </div>
@@ -268,7 +289,7 @@ footer a{color:#fff}
    <p class="eyebrow">Sua mentora</p>
    <h2>Keila Chrischner</h2>
    <p>Preparadora vocal há mais de 20 anos, criadora do Método VAC e fundadora do ICM, Instituto Chrischner de Música. Ensina cantores de todo o Brasil, principalmente quem serve no louvor, a cantar com técnica, percepção e coração.</p>
-   <p>No Instagram, mais de 344 mil pessoas acompanham seus conteúdos de técnica vocal e divisão de vozes.</p>
+   <p>No Instagram, mais de 140 mil pessoas acompanham seus conteúdos de técnica vocal e divisão de vozes.</p>
    <p class="quote" style="margin:20px 0 0;font-size:30px;text-align:left">"Antes da técnica, vem o coração."</p>
   </div>
  </div>
@@ -294,8 +315,8 @@ footer a{color:#fff}
    <p class="cond" style="margin:0 0 4px;font-weight:600;color:var(--pur)">12x de</p>
    <div class="val"><small>R$</small> 307,17</div>
    <p class="cond">ou R$ 2.970 à vista</p>
-   <a class="btn" href="https://keilachrischner.ensinio.com/payment/g/cz6HKYZLbAEAr" rel="noopener">Quero entrar na Mentoria Origem</a>
-   <p class="safe">🔒 Pagamento seguro pela plataforma · cartão, Pix ou boleto</p>
+   <button class="btn" type="button" data-ficha>Quero entrar na Mentoria Origem</button>
+   <p class="safe">Antes do pagamento, você responde uma ficha rápida (1 minuto) para a Keila conhecer a sua voz.<br>🔒 Pagamento seguro pela plataforma · cartão, Pix ou boleto</p>
   </div>
  </div>
 </section>
@@ -318,11 +339,60 @@ footer a{color:#fff}
 
 <footer><div class="in"><span>Mentoria Origem · Keila Chrischner · ICM Instituto Chrischner de Música</span><span><a href="https://www.instagram.com/cantodakeilachrischner/">@cantodakeilachrischner</a> · <a href="https://wa.me/5515997822627">WhatsApp</a></span></div></footer>
 
+<dialog class="ficha" id="ficha" aria-labelledby="fichaT">
+ <form class="fwrap" id="fichaF" novalidate>
+  <div class="fhead"><div><p class="fstep">Passo 1 de 2 · Ficha do aluno</p><h3 id="fichaT">Antes de entrar, me conta da sua voz</h3></div><button type="button" class="fclose" aria-label="Fechar" data-close>×</button></div>
+  <p class="fnote" style="margin-top:8px">São respostas rápidas para eu entender o seu momento e preparar o seu início. Depois você segue para o pagamento.</p>
+  <div class="fq"><b>Seu nome</b><input type="text" name="nome" autocomplete="name" required></div>
+  <div class="fq"><b>Você já canta?</b><div class="chips" data-q="canta">
+   <label><input type="radio" name="canta" value="Sim, no louvor da igreja"><span>Sim, no louvor</span></label>
+   <label><input type="radio" name="canta" value="Sim, fora da igreja"><span>Sim, fora da igreja</span></label>
+   <label><input type="radio" name="canta" value="Canto só em casa"><span>Só em casa</span></label>
+   <label><input type="radio" name="canta" value="Ainda não canto"><span>Ainda não</span></label></div></div>
+  <div class="fq"><b>Como você vê o seu nível hoje?</b><div class="chips">
+   <label><input type="radio" name="nivel" value="Iniciante"><span>Iniciante</span></label>
+   <label><input type="radio" name="nivel" value="Intermediário"><span>Intermediário</span></label>
+   <label><input type="radio" name="nivel" value="Avançado"><span>Avançado</span></label></div></div>
+  <div class="fq"><b>Você canta solo?</b><div class="chips">
+   <label><input type="radio" name="solo" value="Sim"><span>Sim</span></label>
+   <label><input type="radio" name="solo" value="Às vezes"><span>Às vezes</span></label>
+   <label><input type="radio" name="solo" value="Ainda não"><span>Ainda não</span></label></div></div>
+  <div class="fq"><b>Você faz divisão de vozes (segunda voz)?</b><div class="chips">
+   <label><input type="radio" name="divide" value="Sim, com segurança"><span>Sim, com segurança</span></label>
+   <label><input type="radio" name="divide" value="Tento, mas me perco"><span>Tento, mas me perco</span></label>
+   <label><input type="radio" name="divide" value="Ainda não"><span>Ainda não</span></label></div></div>
+  <div class="fq"><b>Já fez aula de canto antes?</b><div class="chips">
+   <label><input type="radio" name="aula" value="Sim, com professor"><span>Sim, com professor</span></label>
+   <label><input type="radio" name="aula" value="Só cursos online"><span>Só cursos online</span></label>
+   <label><input type="radio" name="aula" value="Nunca fiz"><span>Nunca fiz</span></label></div></div>
+  <div class="fq"><b>Na Origem temos um método para aplicar os treinos no dia a dia. Você está disposto a colocar o canto na sua rotina, mesmo que corrida?</b><div class="chips">
+   <label><input type="radio" name="rotina" value="Sim, estou pronto"><span>Sim, estou pronto</span></label>
+   <label><input type="radio" name="rotina" value="Sim, mesmo com a rotina corrida"><span>Sim, mesmo corrida</span></label>
+   <label><input type="radio" name="rotina" value="Tenho dúvida se consigo"><span>Tenho dúvida</span></label></div></div>
+  <div class="fq"><b>O que você mais quer melhorar? <span style="font-weight:400;color:var(--mut)">(opcional)</span></b><textarea name="meta" placeholder="Ex.: agudos, fôlego, segunda voz, segurança para solar…"></textarea></div>
+  <p class="ferr" id="fichaE" role="alert"></p>
+  <button class="btn fbtn" type="submit">Enviar ficha e ir para o pagamento →</button>
+  <p class="fnote">Ao enviar, abrimos o WhatsApp com a sua ficha para a Keila e você segue para o pagamento seguro da Turma de Janeiro.</p>
+ </form>
+</dialog>
 <div class="sticky" id="st"><a class="btn" href="#oferta">Turma de Janeiro · 12x R$ 307,17</a></div>
 <script>
 const st=document.getElementById('st'),of=document.getElementById('oferta');
 let ofv=false;new IntersectionObserver(e=>{ofv=e[0].isIntersecting;upd()}).observe(of);
 function upd(){st.classList.toggle('on',scrollY>700&&!ofv)}addEventListener('scroll',upd,{passive:true});
+const PAY='https://keilachrischner.ensinio.com/payment/g/cz6HKYZLbAEAr',WA='5515997822627';
+const dl=document.getElementById('ficha'),fm=document.getElementById('fichaF'),er=document.getElementById('fichaE');
+document.querySelectorAll('[data-ficha]').forEach(b=>b.addEventListener('click',()=>{er.textContent='';dl.showModal()}));
+dl.querySelector('[data-close]').addEventListener('click',()=>dl.close());
+dl.addEventListener('click',e=>{if(e.target===dl)dl.close()});
+fm.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(fm);
+ const need=[['nome','seu nome'],['canta','se você já canta'],['nivel','o seu nível'],['solo','se canta solo'],['divide','sobre a divisão de vozes'],['aula','se já fez aula'],['rotina','sobre a rotina de treino']];
+ const miss=need.find(([k])=>!String(d.get(k)||'').trim());
+ if(miss){er.textContent='Falta responder: '+miss[1]+'.';const el=fm.querySelector('[name="'+miss[0]+'"]');el&&el.closest('.fq').scrollIntoView({behavior:'smooth',block:'center'});return}
+ const msg=['Oi, Keila! Quero entrar na *Turma de Janeiro da Mentoria Origem*. Minha ficha:','','*Nome:* '+d.get('nome').trim(),'*Já canto:* '+d.get('canta'),'*Nível:* '+d.get('nivel'),'*Canto solo:* '+d.get('solo'),'*Divisão de vozes:* '+d.get('divide'),'*Aula antes:* '+d.get('aula'),'*Canto na rotina:* '+d.get('rotina')].concat(String(d.get('meta')||'').trim()?['*Quero melhorar:* '+d.get('meta').trim()]:[]).concat(['','Estou indo para o pagamento agora.']).join('\n');
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
+ setTimeout(()=>{location.href=PAY},400)});
+
 </script>
 </body>
 </html>
