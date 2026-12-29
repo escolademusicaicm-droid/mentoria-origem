@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Inscrição · O Mapa da Voz Livre</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#2e1608;color:#2a1609;font:17px/1.55 Inter,system-ui,sans-serif}
+.w{max-width:640px;margin:0 auto;padding:18px 16px 48px}
+.capa{width:100%;height:auto;display:block;border-radius:16px;border:2px solid #d29a3f88}
+h1{font:800 clamp(28px,7vw,38px)/1.1 Montserrat,sans-serif;color:#fff;margin:22px 0 8px}
+.sub{color:#f3e4cc;margin:0 0 20px}
+form{background:#fffaf0;border-radius:18px;padding:22px 18px}
+label,legend{display:block;font-weight:600;margin:0 0 6px;padding:0}
+.f{margin:0 0 20px;border:0;padding:0;min-width:0}
+input[type=text],input[type=tel],textarea{width:100%;font:16px Inter,sans-serif;padding:13px 14px;border:1.5px solid #d9bd86;border-radius:12px;background:#fff;color:#2a1609}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #d29a3f;outline-offset:2px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+.op{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400;margin:0;cursor:pointer}
+.op input{width:20px;height:20px;accent-color:#8a4b12;flex:none}
+button{width:100%;min-height:58px;border:0;border-radius:999px;background:linear-gradient(#f0c878,#d29a3f);color:#1a1405;font:800 18px Montserrat,sans-serif;cursor:pointer}
+button:disabled{opacity:.6}
+.p{font-size:14px;color:#654a35;margin:14px 0 0}
+#ok{display:none;background:#fffaf0;border-radius:18px;padding:28px 18px;text-align:center}
+#ok a{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:999px;background:#1f7a3f;color:#fff;font:800 18px Montserrat,sans-serif;text-decoration:none;margin-top:16px}
+#ok h2{font:800 26px/1.15 Montserrat,sans-serif;margin:0 0 8px}
+</style></head><body><main class="w">
+<img class="capa" src="/mapa-da-voz/capa.jpg" width="1080" height="720" alt="O Mapa da Voz Livre, Método Keila Chrischner">
+<h1>Antes do pagamento, me conta sobre a sua voz</h1>
+<p class="sub">Responda essas perguntinhas rápidas para a gente direcionar você melhor. Em seguida, você vai para o pagamento de R$ 35.</p>
+<form id="f">
+<div class="f"><label for="nome">Nome completo</label><input id="nome" type="text" name="entry.405755984" autocomplete="name" required></div>
+<div class="f"><label for="tel">Telefone / WhatsApp (com DDD)</label><input id="tel" type="tel" name="entry.1187848780" autocomplete="tel" minlength="8" required></div>
+<div class="duo">
+<div class="f"><label for="cid">Cidade</label><input id="cid" type="text" name="entry.1896435201" autocomplete="address-level2" required></div>
+<div class="f"><label for="est">Estado</label><input id="est" type="text" name="entry.286225673" autocomplete="address-level1" required></div>
+<div class="f"><label for="pais">País</label><input id="pais" type="text" name="entry.962043061" value="Brasil" autocomplete="country-name" required></div>
+</div>
+<fieldset class="f"><legend>Você é iniciante?</legend>
+<label class="op"><input type="radio" name="entry.858163405" value="Sim, estou começando agora" required>Sim, estou começando agora</label>
+<label class="op"><input type="radio" name="entry.858163405" value="Já canto, mas nunca fiz aula">Já canto, mas nunca fiz aula</label>
+<label class="op"><input type="radio" name="entry.858163405" value="Já canto e já fiz aula">Já canto e já fiz aula</label></fieldset>
+<fieldset class="f"><legend>O que você quer melhorar? <span style="font-weight:400">(pode marcar mais de um)</span></legend>
+<label class="op"><input type="checkbox" name="m" value="Agudos">Agudos</label>
+<label class="op"><input type="checkbox" name="m" value="Afinação">Afinação</label>
+<label class="op"><input type="checkbox" name="m" value="Respiração e fôlego">Respiração e fôlego</label>
+<label class="op"><input type="checkbox" name="m" value="Segunda voz">Segunda voz</label>
+<label class="op"><input type="checkbox" name="m" value="Segurança para cantar">Segurança para cantar</label></fieldset>
+<div class="f"><label for="proc">O que você procura no canto?</label><input id="proc" type="text" name="entry.1069425260" placeholder="Ex.: servir melhor no louvor" required></div>
+<div class="f"><label for="apr">O que você quer aprender?</label><input id="apr" type="text" name="entry.735349231" required></div>
+<div class="f"><label for="dor">Qual é a sua maior dor hoje ao cantar?</label><textarea id="dor" name="entry.1247251923" placeholder="O que mais te trava?" required></textarea></div>
+<button id="b" type="submit">Continuar para o pagamento</button>
+<p class="p">Suas respostas ficam com a Keila e a equipe, para direcionar você e falar sobre a sua inscrição pelo WhatsApp.</p>
+</form>
+<section id="ok" aria-live="polite"><h2>Recebi suas respostas!</h2><p>Você está indo para o pagamento. Se não abrir sozinho, toque no botão.</p><a href="https://keilachrischner.ensinio.com/payment/g/UtVQ4sW3L4fZL">Ir para o pagamento</a></section>
+</main>
+<script>{
+const F=document.getElementById('f'),B=document.getElementById('b'),OK=document.getElementById('ok');
+const U='https://docs.google.com/forms/d/e/1FAIpQLSd0mf3KnnNPsSriabsfoT2eZerCuvDiQ2bDBDN5bQiuLc6z8w/formResponse',G='https://keilachrischner.ensinio.com/payment/g/UtVQ4sW3L4fZL';
+F.addEventListener('submit',async e=>{e.preventDefault();B.disabled=true;B.textContent='Enviando...';
+ const d=new FormData(F),p=new URLSearchParams();for(const [k,v] of d)if(k!=='m')p.append(k,v);
+ p.append('entry.803974538',d.getAll('m').join(', ')||'Não marcou');
+ try{await fetch(U,{method:'POST',mode:'no-cors',body:p})}
+ catch(x){B.disabled=false;B.textContent='Não enviou. Toque para tentar de novo';return}
+ F.style.display='none';OK.style.display='block';OK.scrollIntoView({block:'center'});setTimeout(()=>{location.href=G},900)});
+}</script></body></html>
