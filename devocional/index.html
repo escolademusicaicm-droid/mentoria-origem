@@ -45,7 +45,7 @@ h1{font-size:clamp(41px,6.1vw,74px);color:var(--gold2)}h1 span{display:block;fon
   <h1>Devocional <span>do Cantor 365</span></h1>
   <p class="sub">Um ano inteiro de Palavra e direção vocal, juntos, todos os dias. Para quem canta no louvor e quer crescer por dentro e na voz.</p>
   <div class="acts"><button class="btn" id="start1" data-gratis>Começar meus 2 dias grátis</button><a class="btn line" href="#comprar">Quero os 365 dias</a></div>
-  <p class="note">Os 2 primeiros dias são completos e abrem aqui mesmo, sem cadastro.</p>
+  <p class="note">Os 2 primeiros dias são completos. É só dizer seu nome, WhatsApp e cidade, e eles abrem aqui mesmo.</p>
  </div>
  <img class="foto" src="keila.webp" alt="Keila Chrischner sorrindo, com um microfone na mão" width="900" height="1005">
 </div></header>
@@ -135,7 +135,27 @@ footer{background:var(--deep);padding:26px max(5vw,18px) calc(34px + env(safe-ar
 .ov{position:fixed;inset:0;z-index:20;background:#fff;display:none;flex-direction:column}.ov.on{display:flex}
 .ov .tb{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--deep);padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px}
 .ov .tb .btn{min-height:44px;padding:8px 18px;font-size:15px}.ov iframe{flex:1;width:100%;border:0}
+.cad{width:min(440px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;border:0;border-radius:22px;padding:26px 22px 22px;background:#fff;color:var(--ink);font-family:inherit}
+.cad::backdrop{background:rgba(18,8,38,.82)}
+.cad h2{font:800 25px/1.15 Montserrat,sans-serif;color:var(--ink);margin:0 0 6px;text-align:left}.cad p{margin:0 0 16px;color:#54456F;font-size:16px;line-height:1.45}
+.cad label{display:block;font-weight:700;font-size:16px;margin:0 0 5px}
+.cad input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;min-height:50px;padding:10px 14px;border:1.5px solid #B9A6DA;border-radius:12px;background:#fff;color:var(--ink);margin:0 0 14px}
+.cad input:focus-visible{outline:3px solid #7B4FC0;outline-offset:1px}.cad .btn{width:100%}.cad .btn:focus-visible{outline-color:#7B4FC0}
+.cad .lg{font-size:14px;margin:12px 0 0}.cad .er{color:#A3152E;font-weight:700;margin:0 0 12px}.cad .er:empty{display:none}
+.cad .x{display:block;margin:8px auto 0;min-height:44px;padding:0 18px;border:0;background:none;color:#54456F;font:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
 </style>
+<dialog class="cad" id="cad" aria-labelledby="cadT">
+ <form id="cadF" novalidate>
+  <h2 id="cadT">Seus 2 dias grátis</h2><p>Me conta quem é você e já pode começar.</p>
+  <label for="cn">Seu nome</label><input id="cn" autocomplete="name" maxlength="80">
+  <label for="cw">WhatsApp com DDD</label><input id="cw" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="(15) 99999-9999">
+  <label for="cc">Cidade e estado</label><input id="cc" maxlength="80" placeholder="Ex.: Sorocaba, SP">
+  <p class="er" id="cadE" role="alert"></p>
+  <button class="btn" type="submit">Abrir meus 2 dias grátis</button>
+  <p class="lg">Seus dados ficam só com a Keila e a equipe. Ao continuar, você aceita receber mensagens sobre o Devocional no WhatsApp e pode pedir para sair quando quiser.</p>
+  <button class="x" type="button" id="cadX">Agora não</button>
+ </form>
+</dialog>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="2 dias grátis do Devocional do Cantor">
  <div class="tb"><button class="btn line" id="fechar">Voltar</button><a class="btn" id="comprarTopo" href="#" target="_blank" rel="noopener">Quero os 365 dias</a></div>
  <iframe id="fr" title="Devocional do Cantor, 2 dias grátis"></iframe>
@@ -150,9 +170,23 @@ for(const i of ['comprarBtn','comprarTopo'])if(C.url)$(i).href=C.url;
 const M=[['No princípio','Gênesis','respiração consciente'],['Liberto para adorar','Êxodo a Deuteronômio','apoio e controle do ar'],['Fiéis na conquista','Josué, Juízes e Rute','ressonância e brilho'],['Ouvir antes de cantar','1 Samuel','afinação e ouvido'],['Segundo o coração de Deus','2 Samuel e Salmos','garganta livre'],['Sabedoria e excelência','Reis, Provérbios, Eclesiastes','dinâmica e suavidade'],['Voz profética','Elias, Isaías, Jeremias','projeção saudável'],['Cantar em terra estranha','Daniel, Ester, Neemias','resistência vocal'],['O Verbo se fez carne','Evangelhos','voz mista e passagem'],['Da cruz à ressurreição','Evangelhos','agudos com saúde'],['Igreja em movimento','Atos dos Apóstolos','harmonia e back vocal'],['Até que Ele venha','Cartas e Apocalipse','interpretação']];
 $('meses').innerHTML=M.map(m=>`<div><b>${m[0]}</b><span>${m[1]}. Na voz: ${m[2]}</span></div>`).join('');
 const ov=$('ov'),fr=$('fr');let volta=null;
-const abrir=e=>{volta=e.currentTarget;if(!fr.getAttribute('src'))fr.src='gratis.html';ov.classList.add('on');document.body.style.overflow='hidden';$('fechar').focus()};
+/* Cadastro: as respostas caem no Google Formulários "Devocional 365: acesso grátis" */
+const LEAD='https://docs.google.com/forms/d/e/1FAIpQLSc0Lp_DEcNyUbPxY3hSYQ5vDmQy_clJnWUGBl2HtIdsZxzHzQ/formResponse';
+const le=k=>{try{return localStorage.getItem(k)}catch(x){return null}},gr=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(x){}};
+const manda=q=>{gr('dev365_pend',q);fetch(LEAD,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams(q)}).then(()=>gr('dev365_pend',null)).catch(()=>{})};
+if(le('dev365_pend'))manda(le('dev365_pend')); /* ficou sem internet da outra vez: tenta de novo */
+const cad=$('cad');let dentro=!!le('dev365_cad');
+const pedir=e=>{volta=e.currentTarget;if(dentro)return abrir();$('cadE').textContent='';cad.showModal();$('cn').focus()};
+$('cadX').addEventListener('click',()=>cad.close());
+$('cadF').addEventListener('submit',e=>{e.preventDefault();
+ const n=$('cn').value.trim(),w=$('cw').value.trim(),c=$('cc').value.trim(),d=w.replace(/\D/g,'');
+ const f=n.length<2?['cn','Escreva o seu nome.']:d.length<10||d.length>15?['cw','Confira o WhatsApp, com o DDD.']:c.length<2?['cc','Escreva a sua cidade.']:null;
+ if(f){$('cadE').textContent=f[1];$(f[0]).focus();return}
+ manda(new URLSearchParams({'entry.1836642869':n,'entry.1242990352':w,'entry.1741955739':c}).toString());
+ dentro=true;gr('dev365_cad','1');cad.close();abrir()});
+const abrir=()=>{if(!fr.getAttribute('src'))fr.src='gratis.html';ov.classList.add('on');document.body.style.overflow='hidden';$('fechar').focus()};
 const fechar=()=>{ov.classList.remove('on');document.body.style.overflow='';if(volta)volta.focus()};
-document.querySelectorAll('[data-gratis]').forEach(b=>b.addEventListener('click',abrir));
+document.querySelectorAll('[data-gratis]').forEach(b=>b.addEventListener('click',pedir));
 $('fechar').addEventListener('click',fechar);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))fechar()});
 }
