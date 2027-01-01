@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Devocional do Cantor: 2 dias grátis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=DM+Serif+Display&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  direto, terno e sincero: devocional que chacoalha, sempre na Palavra
+   IDEA   um hinário de um ano: cada dia é uma nota na pauta, que fica dourada quando é cantada
+   PICTURE a pauta do mês no cabeçalho vinho; ferramentas vivas (respiração, teclado) dentro do dia
+   COLOUR branco, vinho #4A1230 dominante, rosa suave nos campos, dourado #D9A441 de acento
+   TYPE   DM Serif Display + Nunito Sans · LAYOUT coluna única no celular, duas colunas largas no computador */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#170B12);--ink:light-dark(#2A1420,#F7ECF1);--soft:light-dark(#6E5562,#C9B1BD);
+--wine:light-dark(#4A1230,#2C0A1C);--wine2:light-dark(#6B1F47,#E7C4D4);--onwine:#FCEFF4;--onwine2:#E7C4D4;
+--rose:light-dark(#F7E9EF,#251420);--rose2:light-dark(#EFD5E0,#3A2030);--line:light-dark(#EADBE2,#3A2431);
+--gold:#D9A441;--goldink:light-dark(#8A5F12,#E9BE66);--act:light-dark(#6B1F47,#EBC9D8);--ok:light-dark(#2F7A4F,#7FD3A2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0;letter-spacing:-.01em;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1040px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--wine);color:var(--onwine);padding-top:calc(env(safe-area-inset-top,0px) + 30px);padding-bottom:22px}
+.head{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+.brand{font-size:15px;color:var(--onwine2);margin:0 0 6px}.brand b{color:var(--gold)}
+.top h1{font-size:clamp(36px,6vw,58px);line-height:1.02}
+.sub{margin:8px 0 0;color:var(--onwine2);font-size:17px;max-width:32em}
+.prog{text-align:right}.prog .big{font-family:"DM Serif Display",serif;font-size:46px;line-height:1;color:var(--gold)}
+.prog .lbl{font-size:14px;color:var(--onwine2)}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:8px;width:210px;margin-left:auto;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.staff{position:relative;height:150px;margin-top:18px}.staff svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.staff a:focus{outline:none}.staff a:focus-visible .nh{stroke:var(--gold);stroke-width:3}
+.mlab{font-size:14px;color:var(--onwine2);margin-top:4px}.mlab b{color:var(--onwine)}
+@media(max-width:600px){.prog{text-align:left}.bar{margin-left:0}.staff{height:200px}}
+</style>
+<header class="top pad" id="top">
+ <div class="in">
+  <div class="head">
+   <div>
+    <p class="brand">Um devocional de <b>Keila Chrischner</b></p>
+    <h1>Devocional do Cantor</h1>
+    <p class="sub">Um ano de Palavra, voz e ministério. Um pouco todos os dias vira rotina; a rotina vira entrega.</p>
+   </div>
+   <div class="prog"><div class="big" id="pnum">Dia 1</div><div class="lbl" id="plbl">de 365</div><div class="bar"><i id="pbar" style="width:0"></i></div></div>
+  </div>
+  <div class="staff" id="staff" aria-label="Pauta do mês: cada nota é um dia"><svg id="staffsvg"></svg></div>
+  <div class="mlab" id="mlab"></div>
+ </div>
+</header>
+
+<style>
+main{padding-block:26px 60px}
+.card{border:1px solid var(--line);border-radius:20px;padding:20px 22px;background:var(--bg)}
+.today{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:center;background:var(--rose);border-color:var(--rose2)}
+.today .k{font-size:14px;font-weight:800;color:var(--wine2)}
+.today h2{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:4px 0}
+.today .ref{color:var(--soft)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:14px;border:0;background:var(--wine);color:var(--onwine);font-weight:800;font-size:16px;text-decoration:none}
+.cta:hover{filter:brightness(1.15)}.cta:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cta.gold{background:var(--gold);color:#2A1420}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--gold);color:#2A1420;margin-right:6px}
+.tag.o{background:none;border:1.5px solid var(--wine2);color:var(--wine2)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 30px}
+.st{border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.st b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:30px;line-height:1.1;color:var(--wine2)}
+.st span{font-size:14px;color:var(--soft)}
+.sect{font-size:28px;margin:0 0 4px}.sectd{color:var(--soft);margin:0 0 14px}
+.months{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-bottom:16px}
+.mo{flex:none;scroll-snap-align:start;width:150px;text-align:left;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--bg)}
+.mo .n{font-size:13px;font-weight:800;color:var(--soft)}.mo .t{font-family:"DM Serif Display",serif;font-size:19px;line-height:1.15;margin-top:2px}
+.mo .b{font-size:12.5px;color:var(--soft);margin-top:4px}
+.mo[aria-pressed=true]{border-color:var(--wine2);background:var(--rose)}
+.mo i{display:block;height:4px;border-radius:2px;background:var(--rose2);margin-top:10px;overflow:hidden}.mo i u{display:block;height:100%;background:var(--gold)}
+.mhead{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.mhead h3{font-size:26px}.mhead p{margin:0;color:var(--soft);font-size:15px}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.row .num{font-family:"DM Serif Display",serif;font-size:30px;line-height:1;color:var(--wine2);text-align:center}
+.row.done .num{color:var(--goldink)}
+.row h4{font-size:19px;line-height:1.2}.row .r{font-size:14px;color:var(--soft)}
+.row .s{font-size:13px;font-weight:800;white-space:nowrap;color:var(--soft)}
+.row.done .s{color:var(--ok)}.row.today .s{color:var(--wine2)}
+.row.lock{opacity:.55;pointer-events:none}
+.row:not(.lock):hover h4{text-decoration:underline}
+.soon{padding:18px;border:1.5px dashed var(--rose2);border-radius:16px;color:var(--soft)}
+.set{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:30px}
+.seg{display:inline-flex;border:1.5px solid var(--act);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:none;padding:10px 16px;min-height:44px;font-weight:700;color:var(--act)}
+.seg button[aria-pressed=true]{background:var(--act);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--act);background:none;color:var(--act);font-weight:700;font-size:15px;text-decoration:none}
+.btn:hover{background:var(--act);color:var(--bg)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.owner{margin-top:22px;padding:14px 16px;border-radius:14px;background:var(--rose);font-size:14px;color:var(--soft)}
+.owner label{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--ink);cursor:pointer}
+.owner input{width:20px;height:20px;accent-color:var(--wine2)}
+.welcome{text-align:center;padding:34px 22px;background:var(--rose);border:0}
+.welcome h2{font-size:clamp(30px,5vw,44px);line-height:1.1;margin-bottom:10px}
+.welcome p{max-width:34em;margin:0 auto 20px;color:var(--soft)}
+@media(max-width:600px){.today{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stats .st:last-child{grid-column:1/-1}.row{grid-template-columns:38px minmax(0,1fr)}.row .s{grid-column:2}}
+</style>
+<main class="pad"><div class="in" id="view"><p style="color:var(--soft)">Abrindo o devocional…</p></div></main>
+<style>.welcome{margin-bottom:34px}.oferta{text-align:center;background:var(--wine);color:var(--onwine);border:0;padding:30px 20px;margin-top:24px}.oferta h2{font-size:clamp(27px,5vw,38px);line-height:1.1}.oferta p{max-width:34em;margin:10px auto;color:var(--onwine2)}.oferta .pr{font-family:'DM Serif Display',serif;font-size:46px;line-height:1.1;color:var(--gold)}.oferta small{display:block;font:700 15px 'Nunito Sans',sans-serif;color:var(--onwine)}.lockv .oferta{margin-bottom:20px}</style>
+
+<style>
+.dbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:-26px calc(-1*max(5vw,16px)) 22px;padding:10px max(5vw,16px)}
+.dbar .x{display:flex;gap:10px;align-items:center;justify-content:space-between;max-width:1040px;margin:0 auto}
+.dbar .p{flex:1;max-width:340px}.dbar .p small{display:block;font-size:13px;font-weight:700;color:var(--soft);text-align:center}
+.dbar .pb{height:6px;border-radius:3px;background:var(--rose2);overflow:hidden}.dbar .pb i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.dt .k{font-size:15px;font-weight:800;color:var(--wine2)}
+.dt h2{font-size:clamp(34px,5.5vw,54px);line-height:1.04;margin:6px 0}
+.dt .ref{color:var(--soft)}
+.flow{display:grid;gap:18px;margin-top:24px;max-width:760px}
+.sec{border:1px solid var(--line);border-radius:20px;padding:20px 22px 18px;background:var(--bg);transition:border-color .3s}
+.sec.ok{border-color:var(--gold)}
+.sh{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.sn{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;background:var(--rose);color:var(--wine2)}
+.sec.ok .sn{background:var(--gold);color:#2A1420}
+.sh h3{font-size:25px;line-height:1.15}.sh .ty{display:block;font-family:"Nunito Sans",sans-serif;font-size:13px;font-weight:800;color:var(--soft)}
+.sec p{margin:0 0 12px;max-width:68ch}
+blockquote{margin:0 0 14px;padding:14px 18px;background:var(--rose);border-left:4px solid var(--gold);border-radius:0 12px 12px 0;font-family:"DM Serif Display",serif;font-size:21px;line-height:1.35}
+.sdone{display:flex;justify-content:flex-end;margin-top:6px}
+.sdone .btn{min-width:150px}
+.sec.ok .sdone .btn{background:var(--gold);border-color:var(--gold);color:#2A1420}
+video{display:block;width:100%;max-height:70vh;border-radius:14px;background:#000}
+.vk{font-size:15px;color:var(--soft);margin:0 0 10px}
+.wall{background:var(--wine);color:var(--onwine);border:0}
+.wall .sn{background:rgba(255,255,255,.12);color:var(--gold)}.wall.ok .sn{background:var(--gold);color:#2A1420}
+.wall h3{color:var(--gold)}.wall .ty{color:var(--onwine2)}
+.wq{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;margin-bottom:10px;color:var(--onwine);font-family:"DM Serif Display",serif;font-size:21px;line-height:1.3}
+.wq .c{flex:none;width:24px;height:24px;margin-top:3px;border-radius:50%;border:2px solid var(--onwine2);display:grid;place-items:center;font-family:"Nunito Sans";font-size:14px;font-weight:800}
+.wq[aria-pressed=true]{background:rgba(217,164,65,.16);border-color:var(--gold)}.wq[aria-pressed=true] .c{background:var(--gold);border-color:var(--gold);color:#2A1420}
+.wall .hint{font-size:14px;color:var(--onwine2);margin:0 0 12px}
+.wall .btn{color:var(--onwine);border-color:var(--onwine2)}.wall .btn:hover{background:var(--onwine);color:var(--wine)}
+.wall.ok .sdone .btn{background:var(--gold);border-color:var(--gold);color:#2A1420}
+.pray{background:var(--rose);border-color:var(--rose2)}
+.pray p.o{font-family:"DM Serif Display",serif;font-size:21px;line-height:1.45}
+.ta{display:block;margin-bottom:14px}.ta span{display:block;font-weight:700;margin-bottom:6px}
+textarea{width:100%;min-height:96px;font:16px/1.5 "Nunito Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--rose2);border-radius:12px;padding:12px 14px;resize:vertical}
+textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.svd{font-size:13px;color:var(--ok);min-height:18px}
+.comp{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font-size:18px;font-weight:700;background:var(--rose);border:1.5px solid var(--rose2);border-radius:14px;padding:16px}
+.comp .c{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--act);display:grid;place-items:center}
+.comp[aria-pressed=true]{border-color:var(--gold)}.comp[aria-pressed=true] .c{background:var(--gold);border-color:var(--gold)}
+.ck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ck .seg button{padding:8px 12px;min-height:40px;font-size:14px}
+.score{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--rose);font-weight:700}
+.fin{margin-top:6px;text-align:center;padding:26px 20px;border-radius:20px;border:2px dashed var(--rose2)}
+.fin.ok{border-style:solid;border-color:var(--gold);background:var(--rose)}
+.fin h3{font-size:28px;margin-bottom:6px}.fin p{margin:0 0 16px;color:var(--soft)}
+.dnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;max-width:760px}
+.lockv{text-align:center;padding:40px 20px}
+.lockv h2{font-size:36px;margin:8px 0}.lockv .cd{font-family:"DM Serif Display",serif;font-size:44px;color:var(--goldink)}
+</style>
+
+<style>
+.tr .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 14px}
+.tr .meta div{background:var(--rose);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.45}
+.tr .meta b{display:block;font-size:13px;color:var(--wine2)}
+.tr .meta .w{grid-column:1/-1}
+.tr ol{margin:0 0 14px;padding-left:22px}.tr li{margin-bottom:5px}
+.tool{border:1.5px solid var(--rose2);border-radius:18px;padding:16px;margin-bottom:8px;background:linear-gradient(var(--bg),var(--rose))}
+.tool .tt{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:800;color:var(--soft);margin-bottom:8px}
+.ctr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.play{background:var(--wine);color:var(--onwine);border-color:var(--wine)}.play:hover{background:var(--wine2);border-color:var(--wine2);color:var(--onwine)}
+.orb{position:relative;width:min(240px,70vw);aspect-ratio:1;margin:6px auto 0;display:grid;place-items:center}
+.orb .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed var(--rose2)}
+.orb .ball{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#F2CF86,var(--gold) 55%,#B9852A);box-shadow:0 10px 30px rgba(217,164,65,.35);transform:scale(.55);transition-property:transform;transition-timing-function:ease-in-out}
+.orb .txt{position:relative;text-align:center;color:#2A1420}
+.orb .ph{font-weight:800;font-size:16px;line-height:1.2;max-width:9em}.orb .cnt{font-family:"DM Serif Display",serif;font-size:44px;line-height:1}
+.sub2{text-align:center;font-size:14px;color:var(--soft);margin-top:8px}
+.keys{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+.keys span{min-width:44px;padding:8px 6px;border-radius:10px;text-align:center;font-weight:800;font-size:14px;background:var(--bg);border:1.5px solid var(--rose2);transition:background .1s,transform .1s}
+.keys span.on{background:var(--gold);border-color:var(--gold);color:#2A1420;transform:translateY(-3px)}
+.syl{text-align:center;font-family:"DM Serif Display",serif;font-size:40px;line-height:1.1;color:var(--wine2)}
+.tom{text-align:center;font-size:15px;font-weight:700}
+.meter{height:10px;border-radius:5px;background:var(--rose2);overflow:hidden;margin:10px 0 0}.meter i{display:block;height:100%;width:0;background:var(--gold)}
+.clock{text-align:center;font-family:"DM Serif Display",serif;font-size:56px;line-height:1.05;color:var(--wine2)}
+.att{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px;font-size:14px}
+.att span{padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--rose2)}.att span.best{border-color:var(--gold);font-weight:800}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--rose2)}.dots i.on{background:var(--gold)}.dots i.last{outline:2px solid var(--wine2);outline-offset:1px}
+@media(max-width:600px){.tr .meta{grid-template-columns:minmax(0,1fr)}.sec{padding:18px 16px 16px}}
+</style>
+
+<style>
+.party{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:rgba(42,20,32,.72);padding:20px}
+.party.on{display:grid}
+.pbox{position:relative;max-width:420px;width:100%;text-align:center;background:var(--wine);color:var(--onwine);border-radius:24px;padding:34px 24px 24px;overflow:hidden}
+.pbox h3{font-size:34px;color:var(--gold);margin-bottom:8px}.pbox p{color:var(--onwine2);margin:0 0 18px}
+.note{position:absolute;bottom:-30px;font-size:28px;color:var(--gold);animation:up 2.6s ease-out forwards;opacity:0}
+@keyframes up{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(-420px) rotate(25deg);opacity:0}}
+footer{border-top:1px solid var(--line);padding-block:22px 34px;font-size:13px;color:var(--soft)}footer b{color:var(--ink)}
+</style>
+<style>
+.capa{margin:-26px calc(-1*max(5vw,16px)) 0}
+.chero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 34px) 16px 0;background:#140a24}
+.csky{position:absolute;inset:0;background:radial-gradient(55% 30% at 80% 30%,rgba(255,170,80,.9),transparent 70%),radial-gradient(60% 35% at 15% 30%,rgba(190,130,255,.7),transparent 70%),linear-gradient(180deg,#1c0b33 0%,#3a1f66 14%,#7e4dc0 30%,#c77fae 42%,#f0a066 58%,#7a3f9e 76%,#2a1146 100%)}
+.cin{position:relative;z-index:0;max-width:620px;margin:0 auto}
+.cbadge{position:relative;padding:18px 18px 26px;margin:0 -16px}
+.cbadge::before{content:"";position:absolute;inset:-40px -90px -50px;z-index:-1;background:radial-gradient(closest-side,rgba(16,5,30,.9),rgba(16,5,30,.78) 50%,rgba(16,5,30,.35) 78%,rgba(16,5,30,0))}
+.clogo{width:min(440px,82vw);display:block;margin:0 auto;filter:drop-shadow(0 0 2px rgba(0,0,0,.95)) drop-shadow(0 0 10px rgba(12,4,22,.9)) drop-shadow(0 3px 18px rgba(12,4,22,.8))}
+.capr{font-weight:800;letter-spacing:.4em;font-size:13px;color:#f6dca0;margin-top:2px}
+.ctit{font-family:Cinzel,serif;font-weight:900;margin:14px 0 0;line-height:1}
+.ctit span{display:block;font-size:clamp(40px,10vw,66px);background:linear-gradient(180deg,#fff4cf,#f3cd70 40%,#d6982c 75%,#a86d18);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.ctit small{display:block;font-weight:700;font-size:clamp(20px,4.6vw,30px);letter-spacing:.16em;color:#fff;margin-top:6px}
+.ctag{margin:10px 0 0;font-size:17px;color:#fff}.ctag b{color:#ffd77a}
+.cfoto{display:block;width:min(460px,92%);margin:10px auto 0;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.cbody{max-width:720px;margin:0 auto;padding:30px max(5vw,16px) 10px}
+.cbody h2{font-size:30px;margin:26px 0 10px}.cbody p{margin:0 0 12px}
+.cpil{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0}
+.cpil div{background:var(--rose);border-radius:16px;padding:14px 16px;font-size:15px}.cpil b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:21px;color:var(--wine2)}
+.clist{padding-left:20px;margin:0}.clist li{margin-bottom:6px}
+.cwa{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:center;margin-top:30px;padding:20px;border-radius:20px;background:var(--wine);color:var(--onwine)}
+.cwa h3{font-size:26px;color:var(--gold);margin-bottom:6px}.cwa p{color:var(--onwine2)}.cwa b{color:#fff}
+.lvsel button{padding:10px 2px;font-size:13px;min-width:0}
+.kc{display:flex;align-items:center;gap:14px;max-width:760px;margin-top:24px;padding:12px 16px;border-radius:16px;background:var(--rose);border:1px solid var(--rose2);text-decoration:none;color:var(--ink)}.kc img{width:64px;height:64px;object-fit:cover;object-position:top;border-radius:50%;background:#7e4dc0}.kc b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:20px;color:var(--wine2)}.kc span{font-size:14px;color:var(--soft)}
+.cgo{text-align:center;margin:34px 0 10px}.cgo .cta{width:100%;max-width:520px;min-height:68px;font-size:20px;border-radius:18px;box-shadow:0 10px 30px rgba(217,164,65,.35)}
+.cwa img{width:170px;border-radius:12px;background:#fff;padding:6px}
+@media(max-width:600px){.cpil{grid-template-columns:minmax(0,1fr)}.cwa{grid-template-columns:minmax(0,1fr)}.cwa img{width:160px;margin:0 auto}}
+</style>
+<style>
+.again{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:18px;max-width:760px;padding:16px 18px;border-radius:16px;background:var(--rose);border:1.5px solid var(--gold)}
+.again>div{flex:1 1 320px}
+.ilus{margin-top:6px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,var(--rose),var(--bg));border:1.5px solid var(--gold)}
+.ilus b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:21px;color:var(--goldink);margin-bottom:6px}.ilus p{margin:0}
+.ouvir{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--act);background:none;color:var(--act);font-weight:800;font-size:14px}
+.ouvir.on,.cta.on{background:var(--gold);border-color:var(--gold);color:#2A1420}
+.wall .ouvir{color:var(--onwine);border-color:var(--onwine2)}
+.sdone{flex-wrap:wrap;gap:8px;align-items:center}
+.auto{font-size:14px;font-weight:800;color:var(--soft);padding:10px 0}.sec.ok .auto{color:var(--ok)}.wall .auto{color:var(--onwine2)}.wall.ok .auto{color:var(--gold)}
+.msg{flex-basis:100%;text-align:right;font-size:14px;font-weight:700;color:#B3261E}.msg:empty{display:none}
+.hint2{color:var(--soft);font-size:15px}
+.qz{border:1.5px solid var(--rose2);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.qz.ok{border-color:var(--ok)}
+.qk{font-size:13px;font-weight:800;color:var(--wine2);margin-bottom:6px}
+.qq{font-weight:700;font-size:17px}.qf{font-family:"DM Serif Display",serif;font-size:22px;line-height:1.6}
+.slot{display:inline-block;min-width:90px;min-height:36px;margin:0 4px;padding:2px 10px;border:0;border-bottom:3px solid var(--gold);background:var(--rose);border-radius:8px 8px 0 0;font:inherit;font-family:"Nunito Sans",sans-serif;font-size:17px;font-weight:800;color:var(--wine2);vertical-align:baseline}
+.qz.ok .slot{border-color:var(--ok);color:var(--ok)}
+.bank,.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.ops{flex-direction:column}
+.chip,.op{min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--act);background:var(--bg);color:var(--act);font-weight:700;text-align:left}
+.chip[disabled]{opacity:.35}.op[disabled]{opacity:.55}
+.op.right,.qz.ok .op.right{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.op.wrong{background:#B3261E;border-color:#B3261E;color:#fff}
+.fb{margin:10px 0 0;font-weight:700;color:var(--ink)}.qz.ok .fb{color:var(--ok)}
+.shake{animation:sh .45s}@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.lvl{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:-16px 0 30px}
+.lvl .lt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}.lvl .lt span{color:var(--soft);font-size:14px}
+.lvl .pb2{height:8px;border-radius:4px;background:var(--rose2);overflow:hidden;margin:8px 0}.lvl .pb2 i{display:block;height:100%;background:var(--gold)}
+.lvl p{margin:0;font-size:14px;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:40;transform:translate(-50%,120px);background:var(--gold);color:#2A1420;font-weight:800;padding:10px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .3s}
+.toast.on{transform:translate(-50%,0)}
+.bc.lk{cursor:default}.bc.lk img{filter:grayscale(1) brightness(.45)}
+.bc .lock{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;font-weight:800;font-size:14px;color:#fff}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<style>
+.bt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;margin-top:34px;background:var(--wine);color:var(--onwine);border:0}
+.bt h2{font-size:clamp(28px,4vw,38px);line-height:1.08;color:var(--onwine)}.bt .k{font-size:14px;font-weight:800;color:var(--gold)}
+.bt p{color:var(--onwine2);margin:8px 0 16px}
+.bt .mz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bt .mz img{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:12px;display:block;background:#2a0f1e}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:18px}
+.bc{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:var(--wine);text-decoration:none;color:#fff}
+.bc img{width:100%;height:100%;object-fit:cover;display:block}
+.bc .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;background:linear-gradient(to top,rgba(30,8,20,.95) 10%,rgba(30,8,20,.2) 60%,transparent)}
+.bc .n{font-size:12.5px;font-weight:800;color:var(--gold)}.bc .t{font-family:"DM Serif Display",serif;font-size:18px;line-height:1.15}
+.bc .ok{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#2A1420;display:grid;place-items:center;font-weight:800}
+.bc:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lst{margin:0 0 12px;padding-left:20px}.lst li{margin-bottom:6px}
+.dest{margin:6px 0 4px;padding:12px 16px;border-radius:12px;background:var(--rose);border-left:4px solid var(--gold);font-weight:700}
+.passo{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--rose2);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.passo .c{flex:none;width:28px;height:28px;border-radius:50%;background:var(--rose);color:var(--wine2);display:grid;place-items:center;font-weight:800}
+.passo[aria-pressed=true]{border-color:var(--gold)}.passo[aria-pressed=true] .c{background:var(--gold);color:#2A1420}
+.passo b{display:block}.passo ul{margin:4px 0 0;padding-left:18px;font-size:15px}
+.kw{text-align:center;padding:22px 16px;border-radius:20px;background:var(--wine);color:var(--onwine)}
+.kw small{font-weight:800;color:var(--onwine2)}.kw div{font-family:"DM Serif Display",serif;font-size:40px;color:var(--gold);line-height:1.1;margin:4px 0 8px}.kw p{margin:0;color:var(--onwine2)}
+@media(max-width:600px){.bt{grid-template-columns:minmax(0,1fr)}.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="party" id="party" role="dialog" aria-modal="true" aria-labelledby="ptit"><div class="pbox" id="pbox"><h3 id="ptit">Dia concluído</h3><p id="ptxt"></p><button class="cta gold" id="pclose">Amém</button></div></div>
+
+<footer class="pad"><div class="in">
+ <b>Devocional do Cantor © 2026 Keila Chrischner.</b> Conteúdo exclusivo; não reproduza sem autorização.<br>
+ Os versículos aparecem em linguagem livre: leia a passagem completa na sua Bíblia. Os treinos vocais não substituem acompanhamento de fonoaudiólogo ou otorrino. Se sentir dor, ardor ou rouquidão, pare e procure um profissional.
+</div></footer>
+
+<script src="config.js"></script>
+<script src="dias.js"></script>
+<script>
+{
+const P=window.PLANO, DIAS=window.DIAS||[], byD={}, AC0=window.ACOES||{}, EX0=window.EXTRA||{}; DIAS.forEach(x=>{byD[x.d]=x;if(AC0[x.d])x.acao=AC0[x.d];if(EX0[x.d]){x.ilus=EX0[x.d].ilus;x.fix=EX0[x.d].fix}const T2=(window.TREINOS2||{})[x.d];if(T2&&x.treinos.length<4)x.treinos=x.treinos.concat(T2)});
+const BON=window.BONUS||[], byB={}; BON.forEach(b=>byB[b.dia]=b);
+const TOTAL=365, NOTE=['Dó','Dó♯','Ré','Ré♯','Mi','Fá','Fá♯','Sol','Sol♯','Lá','Lá♯','Si'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const today=()=>ymd(new Date());
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+
+/* ---------- estado ---------- */
+const LS='devocional-amostra-2dias';
+let S={};
+try{S=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){S={}}
+const fix=()=>{for(const k of ['c','n','done','ck','rec','cfg','b','q','vz','redo'])S[k]=S[k]||{}};fix();
+let dbRef=null,saving=false,again=false,timer=null,isOwner=false;
+function persist(){
+ try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+ if(dbRef){clearTimeout(timer);timer=setTimeout(flush,800)}
+}
+async function flush(){
+ if(saving){again=true;return} saving=true;
+ try{await dbRef.set({...S,atualizado:Date.now()})}catch(e){if(e&&e.code==='invalid_argument')dbRef=null}
+ saving=false; if(again){again=false;flush()}
+}
+(async()=>{
+ try{
+  if(!window.claude||!claude.use) return;
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+  if(user){try{isOwner=!!(await user.isOwner())}catch(e){}}
+  if(db&&user){
+   const uid=await user.id();
+   if(uid){
+    const ref=db.doc('data/users/'+uid+'/jornada');
+    const snap=await ref.get();
+    if(snap.exists){const r=snap.data()||{};
+     for(const k of ['c','n','done','ck','rec','cfg','b','q','vz','redo'])S[k]={...(r[k]||{}),...S[k]};
+     if(r.inicio&&(!S.inicio||r.inicio<S.inicio))S.inicio=r.inicio;
+     }
+    dbRef=ref; if(Object.keys(S).length)flush();
+   }
+  }
+  route();
+ }catch(e){}
+})();
+
+/* ---------- calendário ---------- */
+/* liberação: Dia 1 ao começar; cada dia seguinte só à meia-noite depois de concluir o anterior */
+const LIVRES=2;const curDay=()=>!S.inicio?0:(S.done[1]?2:1);
+const waitMidnight=()=>false;
+let revOn=false;
+const review=()=>isOwner&&revOn;
+const unlocked=d=>d<=LIVRES;
+const PR=window.COMPRA||{};const fim=()=>!!(S.done[1]&&S.done[2]);
+const oferta=(t)=>`<section class="card oferta"><h2>${t||'Continue a jornada: faltam 363 dias'}</h2><p>O aplicativo completo com os 365 dias, o livro em PDF com 1.610 páginas e os 30 encontros em vídeo com a Keila.</p><p class="pr"><small>Valor de lançamento</small>${esc(PR.preco)}</p><a class="cta gold" href="${esc(PR.url)}" target="_blank" rel="noopener">Quero os 365 dias</a></section>`;
+const monthOf=d=>P.meses.find(m=>d>=m.ini&&d<m.ini+m.dias)||P.meses[0];
+function untilMidnight(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);const s=Math.max(0,Math.round((m-n)/1000));return Math.floor(s/3600)+'h '+pad(Math.floor(s%3600/60))+'min'}
+function streak(){let n=0,dd=new Date();const set=new Set(Object.values(S.done));if(!set.has(ymd(dd)))dd.setDate(dd.getDate()-1);while(set.has(ymd(dd))){n++;dd.setDate(dd.getDate()-1)}return n}
+
+/* ---------- etapas do dia ---------- */
+function steps(x){
+ const a=[];
+ if(x.pausa){a.push(['pal','Palavra'],['chk','Check-in sincero'],['par','Na parede'])}
+ else a.push(['pal','História bíblica'],['ref','Reflexão'],['par','Na parede'],['eq','Ministério e equipe']);
+ a.push(...x.treinos.map((t,j)=>['t'+j,'Exercício vocal '+(j+1)+' · '+t.area]),['acao','Prática do dia'],...(x.fix?[['fix','Fixe a Palavra']]:[]),['not','Anotações'],['ora','Oração']);
+ return a;
+}
+const K=(d,k)=>d+'-'+k;
+const dayCount=x=>steps(x).filter(([k])=>S.c[K(x.d,k)]).length;
+
+/* ---------- pauta ---------- */
+const svg=$('staffsvg'),staff=$('staff');
+let shownMonth=1, curView='inicio', curD=0;
+function drawStaff(){
+ const W=staff.clientWidth,H=staff.clientHeight;if(!W)return;
+ const M=P.meses[shownMonth-1], n=M.dias, rows=W<640?2:1, per=Math.ceil(n/rows), gap=9, padX=12;
+ let o='';
+ for(let r=0;r<rows;r++){
+  const cy=rows===1?H/2+4:(r===0?H*.27:H*.76);
+  for(let l=-2;l<=2;l++)o+=`<line x1="0" x2="${W}" y1="${cy+l*gap}" y2="${cy+l*gap}" stroke="rgba(255,255,255,.26)"/>`;
+  o+=`<text x="0" y="${cy+gap*1.6}" font-family="DM Serif Display,serif" font-size="${gap*5.2}" fill="rgba(255,255,255,.35)">𝄞</text>`;
+  const x0=padX+gap*4.4,x1=W-padX,step=(x1-x0)/((per-1)||1);
+  for(let i=0;i<per;i++){
+   const d=M.ini+r*per+i; if(d>=M.ini+n)break;
+   const mel=[0,1,2,1,3,2,4,3,2,1,0,-1,0,2,4,5,4,3,2,3,4,6,5,4,2,1,2,3,5,7,6][(d-M.ini)%31];
+   const x=x0+i*step,y=cy-(mel-2)*gap/2,has=!!byD[d],ul=unlocked(d)&&has;
+   const full=!!S.done[d],part=!full&&byD[d]&&dayCount(byD[d])>0,isT=d===curDay();
+   const fill=full?'var(--gold)':part?'var(--onwine2)':'transparent',stroke=full?'var(--gold)':ul?'var(--onwine2)':'rgba(255,255,255,.3)';
+   const up=mel<3,sx=up?x+6.2:x-6.2,sy=up?y-28:y+28;
+   const inner=(isT?`<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-dasharray="3 3"/>`:'')+
+    `<rect x="${x-step/2}" y="${cy-gap*4}" width="${step}" height="${gap*8}" fill="transparent"/>`+
+    `<line x1="${sx}" x2="${sx}" y1="${y}" y2="${sy}" stroke="${stroke}" stroke-width="1.6"/>`+
+    `<ellipse class="nh" cx="${x}" cy="${y}" rx="7" ry="5" transform="rotate(-20 ${x} ${y})" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>`+
+    `<text x="${x}" y="${up?y+21:y-13}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${full?'var(--gold)':'rgba(255,255,255,.6)'}" font-family="Nunito Sans,sans-serif">${d}</text>`;
+   o+=ul?`<a href="#dia-${d}" aria-label="Dia ${d}${full?' concluído':''}">${inner}</a>`:`<g aria-hidden="true">${inner}</g>`;
+  }
+ }
+ svg.innerHTML=o;
+ $('mlab').innerHTML=`<b>Mês ${M.m} · ${esc(M.t)}</b> · ${esc(M.livros)} · cada nota é um dia, dourada quando concluída`;
+}
+const ro=new ResizeObserver(drawStaff);ro.observe(staff);
+function header(){
+ const cd=curDay(),done=Object.keys(S.done).length;
+ $('pnum').textContent=S.inicio?('Dia '+cd):'Dia 1';
+ $('plbl').textContent=S.inicio?(done+' de 2 dias grátis concluídos'):'2 dias grátis · comece quando quiser';
+ $('pbar').style.width=(Math.min(done,2)/2*100)+'%';
+ drawStaff();
+}
+
+/* ---------- início ---------- */
+function viewInicio(){
+ const cd=curDay();
+ let h='';
+ if(!S.inicio&&!review()){
+  h+=`<section class="card welcome"><h2>Sua jornada começa quando você decidir</h2><p>Você tem 2 dias completos de graça. Em cada um: a Palavra, uma reflexão sincera, quatro exercícios vocais guiados, uma prática e oração. Faça no seu tempo.</p><button class="cta gold" id="start">Começar o Dia 1 grátis</button><p style="margin:14px 0 0"><a href="#capa" style="font-weight:800;color:var(--wine2)">Conheça a Keila Chrischner</a></p></section>`;
+ }else{
+  const d=Math.max(1,cd||1),x=byD[d],M=monthOf(d);
+  if(x){
+   const ok=!!S.done[d];
+   h+=`<section class="card today"><div><div class="k">${ok?'Concluído hoje':'Hoje'} · Dia ${d} · Mês ${M.m}</div><h2>${esc(x.t)}</h2><div class="ref">${esc(x.ref)}</div><div style="margin-top:8px">${x.pausa?'<span class="tag o">Dia de ajuste</span>':''}</div></div>`+
+     (ok?`<div style="display:flex;flex-direction:column;gap:10px"><a class="cta" href="#dia-${d}">Rever a devocional</a><button class="btn" data-redo="${d}">Fazer de novo</button></div>`:`<a class="cta" href="#dia-${d}">${dayCount(x)?'Continuar o dia':'Começar o devocional'}</a>`)+`</section>`;
+  }else h+=`<section class="card today"><div><div class="k">Dia ${d}</div><h2>${esc(M.t)}</h2><div class="ref">O conteúdo do mês ${M.m} está sendo preparado com carinho. Ele chega em breve.</div></div></section>`;
+  const nv=nivel();
+  h+=`<div class="stats"><div class="st"><b>${streak()}</b><span>dias seguidos</span></div><div class="st"><b>${Object.keys(S.done).length}</b><span>dias concluídos</span></div>`+
+   `<div class="st"><b>${nv.p.toLocaleString('pt-BR')}</b><span>pontos · nível ${esc(nv.nome)}</span></div></div>`+
+   `<div class="lvl"><div class="lt"><b>Nível ${esc(nv.nome)}</b><span>${nv.prox?'Faltam '+nv.falta.toLocaleString('pt-BR')+' pontos para '+esc(nv.prox):'Nível máximo!'}</span></div><div class="pb2"><i style="width:${nv.pct}%"></i></div><p>Cada etapa vale pontos, o dia completo vale +50 e acertar o “Fixe a Palavra” de primeira vale +5. No devocional completo, a cada 7 dias concluídos você ganha um Encontro em vídeo com a Keila.</p></div>`;
+  if(fim())h+=oferta('Você concluiu os 2 dias grátis');
+ }
+ h+=`<h2 class="sect">A jornada do ano</h2><p class="sectd">Doze meses pela Bíblia em ordem cronológica, de Gênesis a Apocalipse, com a técnica vocal crescendo junto.</p><div class="months" role="group" aria-label="Meses">`;
+ for(const M of P.meses){
+  const dn=Object.keys(S.done).filter(k=>k>=M.ini&&k<M.ini+M.dias).length;
+  h+=`<button class="mo" data-m="${M.m}" aria-pressed="${M.m===shownMonth}"><div class="n">Mês ${M.m}</div><div class="t">${esc(M.t)}</div><div class="b">${esc(M.livros)}</div><i><u style="width:${dn/M.dias*100}%"></u></i></button>`;
+ }
+ h+=`</div>`;
+ const M=P.meses[shownMonth-1];
+ h+=`<div class="mhead"><h3>Mês ${M.m} · ${esc(M.t)}</h3><p>Técnica: ${esc(M.tec)}</p></div>`;
+ if(!byD[M.ini]) h+=`<div class="soon">Este mês faz parte do devocional completo de 365 dias.</div>`;
+ else for(let d=M.ini;d<M.ini+M.dias;d++){
+  const x=byD[d]; if(!x)continue;
+  const ul=unlocked(d),ok=!!S.done[d],isT=d===curDay(),n=dayCount(x),tot=steps(x).length;
+  const st=ok?'Concluído':!ul?(waitMidnight(d)?'Libera à meia-noite':'Bloqueado'):isT?'Hoje':n?n+'/'+tot+' etapas':'Disponível';
+  h+=`<a class="row${ok?' done':''}${ul?'':' lock'}${isT?' today':''}" href="#dia-${d}"${ul?'':' aria-disabled="true" tabindex="-1"'}><div class="num">${d}</div><div><h4>${esc(x.t)}</h4><div class="r">${esc(x.ref)}${x.pausa?' · dia de ajuste':''}</div></div><div class="s">${st}</div></a>`;
+ }
+ if(!fim())h+=oferta();
+ h+=`<p style="margin:18px 0 0"><a class="btn" href="#capa">Quem é Keila Chrischner · Leve a Keila ao seu ministério</a></p>`;
+ h+=`<div class="set"><span style="font-weight:800">Sua voz para os exercícios:</span><div class="seg" role="group" aria-label="Tipo de voz"><button data-voz="f" aria-pressed="${S.cfg.voz!=='m'}">Feminina</button><button data-voz="m" aria-pressed="${S.cfg.voz==='m'}">Masculina</button></div>`+
+  `<span>Tom de partida: <b id="ajv">${NOTE[((base()%12)+12)%12]}</b></span><button class="btn" data-aj="-1" aria-label="Mais grave">− grave</button><button class="btn" data-aj="1" aria-label="Mais agudo">agudo +</button><button class="btn" id="ouvir">Ouvir</button></div>`+
+  (canSpeak()?`<div class="set"><span style="font-weight:800">Voz da leitura:</span>${TTS?`<div class="seg" role="group" aria-label="Voz da leitura">${[['airy','Leve'],['rounded','Suave'],['buttery','Calorosa'],['glassy','Clara']].map(([v,l])=>`<button data-tv="${v}" aria-pressed="${(S.cfg.tv||'airy')===v}">${l}</button>`).join('')}</div>`:''}<div class="seg" role="group" aria-label="Velocidade"><button data-tr="0.9" aria-pressed="${S.cfg.tr==0.9}">Calma</button><button data-tr="1" aria-pressed="${!S.cfg.tr||S.cfg.tr==1}">Normal</button><button data-tr="1.1" aria-pressed="${S.cfg.tr==1.1}">Rápida</button></div><button class="btn" id="tvex">Ouvir exemplo</button></div>${TTS?'':`<p class="sectd" style="margin-top:8px">Neste aparelho a leitura usa a voz do próprio celular. Para uma voz bem mais natural, baixe a voz “melhorada” em português: no iPhone, Ajustes › Acessibilidade › Conteúdo Falado › Vozes › Português (Brasil); no Android, Configurações › Saída de conversão de texto em voz › Google.</p>`}`:'');
+ if(isOwner)h+=`<div class="owner"><label><input type="checkbox" id="rev" ${revOn?'checked':''}> Modo revisão: liberar todos os dias só agora, para eu revisar</label>Só você, dona do devocional, vê esta opção, e ela desliga sozinha quando você fecha o app. Seus alunos recebem um dia por vez, à meia-noite.${S.inicio?` <button class="btn" id="reset" style="margin-top:10px">Recomeçar minha jornada do Dia 1 hoje</button>`:''}</div>`;
+ $('view').innerHTML=h;
+ const sel=document.querySelector('.mo[aria-pressed=true]'); if(sel)sel.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+
+/* ---------- dia ---------- */
+function meta(t){return `<div class="meta"><div><b>Por que fazer</b>${esc(t.porque)}</div><div><b>O que ativa</b>${esc(t.ativa)}</div><div><b>Resultado</b>${esc(t.resultado)}</div><div><b>Quanto tempo</b>${esc(t.tempo)}</div></div>`}
+function viewDia(d){
+ const x=byD[d];
+ if(!x)return `<div class="lockv"><h2>Dia ${d}</h2><p>Este dia faz parte do devocional completo.</p>${oferta('Libere os 365 dias')}<a class="btn" href="#inicio">Voltar ao início</a></div>`;
+ if(!unlocked(d))return `<div class="lockv"><p class="k" style="font-weight:800;color:var(--wine2)">Dia ${d} · ${esc(x.t)}</p><h2>Ainda não é hora</h2><p>${!S.inicio?'Comece a sua jornada na página inicial para liberar o Dia 1.':waitMidnight(d)?'Você concluiu o Dia '+(d-1)+'. O Dia '+d+' libera à meia-noite.':'Conclua o Dia '+curDay()+' primeiro. Cada dia libera à meia-noite depois que você conclui o anterior.'}</p>${waitMidnight(d)?`<div class="cd">${untilMidnight()}</div>`:''}<p><a class="btn" href="#inicio">Voltar ao início</a></p></div>`;
+ const M=monthOf(d), st=steps(x), tot=st.length;
+ let i=0; const num=()=>++i;
+ const sec=(k,body,cls='',label='Feito')=>{const ok=!!S.c[K(d,k)],t=st.find(s=>s[0]===k)[1],auto=AUTO[k];return `<section class="sec ${cls}${ok?' ok':''}" id="s-${k}" data-k="${k}"><div class="sh"><span class="sn">${num()}</span><h3>${esc(t)}</h3>${LISTEN[k]&&canSpeak()?`<button class="ouvir" data-ouvir="${k}" aria-label="Ouvir esta parte">${SPK} Ouvir</button>`:''}</div>${body}<div class="sdone">${auto?`<span class="auto" data-auto="${k}">${ok?'Concluído ✓ · +'+W[k]+' pontos':esc(auto)}</span>`:`<button class="btn" data-step="${k}">${ok?'Feito ✓':esc(label)}</button>`}<span class="msg" id="m-${k}"></span></div></section>`};
+ let h=`<div class="dbar"><div class="x"><a class="btn" href="#inicio">‹ Início</a><div class="p"><small id="dprog">${dayCount(x)} de ${tot} etapas</small><div class="pb"><i id="dpb" style="width:${dayCount(x)/tot*100}%"></i></div></div><span style="font-weight:800;white-space:nowrap;text-align:right">Dia ${d}<small id="dpts" style="display:block;font-size:13px;color:var(--goldink)">${dayPts(d)} pts</small></span></div></div>`;
+ h+=`<div class="dt"><div class="k">Dia ${d} de 365 · Mês ${M.m} · ${esc(M.t)}</div><h2>${esc(x.t)}</h2><div class="ref">Leitura: ${esc(x.ref)} · Palavra-chave: <b>${esc(x.palavra)}</b></div>${canSpeak()?`<button class="cta" data-ouvir="tudo" style="margin-top:14px">${SPK} Ouvir a devocional</button>`:''}</div>${S.done[d]&&S.redo[d]?`<div class="again"><div><b>Fazendo de novo.</b> Percorra todas as etapas outra vez com o coração aberto. No fim, conclua o dia de novo.</div></div>`:S.done[d]?`<div class="again"><div><b>Você já concluiu este dia${(S.vz[d]||1)>1?' '+(S.vz[d])+' vezes':''}.</b> Releia com calma: ler a devocional pelo menos duas vezes ajuda a Palavra a criar raiz. Tudo o que você fez continua aqui.</div><button class="btn" data-redo="${d}">Fazer de novo do zero</button></div>`:''}<div class="flow">`;
+ if(x.pausa){
+  h+=sec('pal',`<blockquote>${esc(x.vers)}</blockquote><p>${esc(x.refl)}</p>`,'','Li');
+  const ck=S.ck[d]||{};
+  h+=sec('chk',`<p>Responda com sinceridade. Só você vê.</p>${x.checkin.map((q,j)=>`<div class="ck"><span>${esc(q)}</span><div class="seg" role="group"><button data-ck="${j}" data-v="1" aria-pressed="${ck[j]===1}">Sim</button><button data-ck="${j}" data-v="0" aria-pressed="${ck[j]===0}">Ainda não</button></div></div>`).join('')}<div class="score" id="score">${scoreTxt(x,d)}</div>`,'','Respondi');
+ }else{
+  h+=sec('pal',`<blockquote>${esc(x.vers)}</blockquote><p>${esc(x.hist)}</p>`,'','Li a história');
+  h+=sec('ref',`<p>${esc(x.refl)}</p>${x.ilus?`<div class="ilus"><b>Para entender: ${esc(x.ilus.t)}</b><p>${esc(x.ilus.txt)}</p></div>`:''}`,'','Refleti');
+ }
+ h+=sec('par',`<p class="hint">Leia devagar. Responda em voz alta para Deus. Toque em cada pergunta depois de encará-la de verdade.</p>${x.parede.map((q,j)=>`<button class="wq" data-wq="${j}" aria-pressed="${!!S.c[K(d,'par'+j)]}"><span class="c">${S.c[K(d,'par'+j)]?'✓':''}</span><span>${esc(q)}</span></button>`).join('')}`,'wall','Encarei');
+ if(!x.pausa)h+=sec('eq',`<p>${esc(x.equipe)}</p>`,'','Vou praticar');
+ x.treinos.forEach((t,j)=>{
+  h+=sec('t'+j,`<div class="tr"><p style="margin:-6px 0 10px"><span class="tag o">${esc(t.foco)}</span><b style="font-size:19px">${esc(t.n)}</b></p><ol>${t.como.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${meta(t)}<div class="tool" data-d="${d}" data-j="${j}"></div></div>`,'','Exercício feito');
+ });
+ if(x.acao){const a=x.acao;h+=sec('acao',`<div class="tr"><p style="margin:-6px 0 10px"><span class="tag o">Ação</span><b style="font-size:19px">${esc(a.n)}</b></p><ol>${a.como.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="meta"><div class="w"><b>Por que fazer</b>${esc(a.porque)}</div></div><label class="ta"><span>${esc(a.reg)}</span><textarea data-n="a" placeholder="Escreva aqui…">${esc(S.n[K(d,'a')]||'')}</textarea><span class="svd" id="sva"></span></label></div>`,'','Pratiquei')}
+ if(x.fix)h+=sec('fix',`<p class="hint2">Responda para fixar o que Deus falou hoje. Pode tentar de novo quantas vezes precisar.</p>${x.fix.map((f,i)=>quizHtml(d,f,i)).join('')}`);
+ h+=sec('not',x.notas.map((q,j)=>`<label class="ta"><span>${esc(q)}</span><textarea data-n="${j}" placeholder="Escreva aqui…">${esc(S.n[K(d,j)]||'')}</textarea><span class="svd" id="sv${j}"></span></label>`).join(''),'','Escrevi');
+ h+=sec('ora',`<p class="o">${esc(x.oracao)}</p>`,'pray','Orei');
+ const all=dayCount(x)===tot, ok=!!S.done[d]&&!S.redo[d];
+ h+=`<div class="fin${ok?' ok':''}" id="fin"><h3>${ok?'Dia '+d+' concluído':'Concluir o Dia '+d}</h3><p id="fint">${ok?'Glória a Deus!':all?'Tudo pronto. Feche o dia com gratidão.':'Faltam '+(tot-dayCount(x))+' etapas para concluir.'}</p><button class="cta${all||ok?' gold':''}" id="finish" ${all||ok?'':'disabled style="opacity:.4"'}>${ok?'Dia concluído ✓':'Concluir o dia'}</button></div></div>`;
+ const prev=d-1,next=d+1;
+ h+=`<div class="dnav"><a class="btn" href="#dia-${prev}" ${prev<1||!unlocked(prev)?'style="visibility:hidden"':''}>‹ Dia ${prev}</a><a class="btn" href="#dia-${next}" ${next>TOTAL||!unlocked(next)||!byD[next]?'style="visibility:hidden"':''}>Dia ${next} ›</a></div>`;
+ if(d===LIVRES)h+=`<div style="margin-top:26px">${oferta()}</div>`;
+ h+=`<a class="kc" href="#capa"><img src="keila.webp" alt=""><span><b>Quem é Keila Chrischner</b>Conheça a sua professora e leve a Keila ao seu ministério</span></a>`;
+ return h;
+}
+function scoreTxt(x,d){
+ const ck=S.ck[d]||{},a=Object.values(ck),y=a.filter(v=>v===1).length,n=x.checkin.length;
+ if(a.length<n)return `Responda as ${n} perguntas para ver o resultado da semana.`;
+ if(y===n)return `${y} de ${n}. Semana fiel! Continue assim: constância é o que constrói a voz e o caráter.`;
+ if(y>=n-2)return `${y} de ${n}. Você está no caminho. Escolha UM ponto que faltou e ataque na próxima semana.`;
+ return `${y} de ${n}. Seja sincero(a) com você: constância é decisão, não sentimento. Recomece amanhã, sem culpa e sem desculpa.`;
+}
+function markStep(d,k,on){
+ const x=byD[d],key=K(d,k); if(on)S.c[key]=true; else delete S.c[key]; persist();
+ const s=$('s-'+k); if(s){s.classList.toggle('ok',!!on);const b=s.querySelector('[data-step]');if(b)b.textContent=on?'Feito ✓':labelOf(k);const a=s.querySelector('[data-auto]');if(a)a.textContent=on?'Concluído ✓ · +'+W[k]+' pontos':AUTO[k]}
+ if(on)toast('+'+W[k]+' pontos');ptsBar(d);
+ const tot=steps(x).length,n=dayCount(x);
+ if($('dprog')){$('dprog').textContent=n+' de '+tot+' etapas';$('dpb').style.width=(n/tot*100)+'%'}
+ const f=$('finish'); if(f&&(!S.done[d]||S.redo[d])){const all=n===tot;f.disabled=!all;f.style.opacity=all?'':'.4';f.classList.toggle('gold',all);$('fint').textContent=all?'Tudo pronto. Feche o dia com gratidão.':'Faltam '+(tot-n)+' etapas para concluir.'}
+}
+const LBL={vid:'Assisti',pal:'Li',ref:'Refleti',par:'Encarei',eq:'Vou praticar',t0:'Exercício feito',t1:'Exercício feito',t2:'Exercício feito',t3:'Exercício feito',acao:'Pratiquei',not:'Escrevi',ora:'Orei',chk:'Respondi'};
+const labelOf=k=>LBL[k]||'Feito';
+/* ---------- pontos, participação obrigatória e quiz ---------- */
+const W={pal:10,ref:10,par:15,eq:10,t0:20,t1:20,t2:20,t3:20,acao:25,fix:20,not:15,ora:10,chk:15};
+const AUTO={par:'Toque em todas as perguntas para concluir',t0:'Faça o exercício com o guia acima para concluir',t1:'Faça o exercício com o guia acima para concluir',t2:'Faça o exercício com o guia acima para concluir',t3:'Faça o exercício com o guia acima para concluir',fix:'Acerte todas para concluir',chk:'Responda todas para concluir'};
+const NIV=[[0,'Aprendiz'],[1000,'Corista'],[4000,'Levita'],[10000,'Salmista'],[25000,'Ministro de louvor'],[50000,'Regente']];
+function dayPts(d){const x=byD[d];if(!x)return 0;let p=0;steps(x).forEach(([k])=>{if(S.c[K(d,k)])p+=W[k]||0});const q=S.q[d]||{};Object.values(q).forEach(v=>{if(v&&v.ok&&v.t===1)p+=5});if(S.done[d])p+=50;return p}
+function totalPts(){let p=0;for(const d in byD)p+=dayPts(+d);return p}
+function nivel(){const p=totalPts();let i=0;NIV.forEach((n,k)=>{if(p>=n[0])i=k});const nx=NIV[i+1];return {p,nome:NIV[i][1],prox:nx?nx[1]:null,falta:nx?nx[0]-p:0,pct:nx?(p-NIV[i][0])/(nx[0]-NIV[i][0])*100:100}}
+function ptsBar(d){const e=$('dpts');if(e)e.textContent=dayPts(d)+' pts'}
+let tt=0;function toast(m){const t=$('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1500)}
+function quizHtml(d,f,i){
+ const st=(S.q[d]||{})[i]||{},ok=!!st.ok;
+ let h=`<div class="qz${ok?' ok':''}" id="q-${i}"><div class="qk">${f.k==='lac'?'Complete a frase':f.k==='vf'?'Verdadeiro ou falso?':'O que fazer?'}</div>`;
+ if(f.k==='lac'){let n=0;h+=`<p class="qf">${esc(f.frase).split('___').map((t,j,a)=>t+(j<a.length-1?`<button class="slot" data-slot="${i}-${n}">${ok?esc(f.resp[n++]):'&nbsp;'}</button>`:'')).join('')}</p>`;
+  if(!ok)h+=`<div class="bank">${f.ops.map((o,j)=>`<button class="chip" data-qi="${i}" data-w="${j}">${esc(o)}</button>`).join('')}</div>`}
+ else{h+=`<p class="qq">${esc(f.q)}</p>`;const ops=f.k==='vf'?['Verdadeiro','Falso']:f.ops;
+  h+=`<div class="ops">${ops.map((o,j)=>{const right=f.k==='vf'?(j===0)===f.v:j===f.ok;return `<button class="op${ok&&right?' right':''}" data-qi="${i}" data-o="${j}" ${ok?'disabled':''}>${esc(o)}</button>`}).join('')}</div>`}
+ h+=`<p class="fb" id="fb-${i}">${ok?esc(f.fb||'Isso mesmo!'):''}</p></div>`;
+ return h;
+}
+const fills={};
+function quizAnswer(d,i,right){
+ const x=byD[d],f=x.fix[i];S.q[d]=S.q[d]||{};const st=S.q[d][i]=S.q[d][i]||{t:0};st.t++;
+ const box=$('q-'+i),fb=$('fb-'+i);
+ if(right){st.ok=1;persist();box.classList.add('ok');fb.textContent=(f.fb||'Isso mesmo!')+(st.t===1?' (+5 pontos de bônus por acertar de primeira)':'');box.querySelectorAll('.op,.chip').forEach(b=>b.disabled=true);
+  if(x.fix.every((_,k)=>(S.q[d][k]||{}).ok)&&!S.c[K(d,'fix')])markStep(d,'fix',true);else ptsBar(d)}
+ else{persist();box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');fb.textContent=f.k==='lac'?'Quase! Toque nas palavras de novo, na ordem certa.':'Ainda não. Volte à devocional de hoje e tente outra vez.'}
+}
+function needText(d,k){
+ if(k==='not'){const x=byD[d];return x.notas.some((_,j)=>!(S.n[K(d,j)]||'').trim())?'Escreva nas duas perguntas antes de marcar.':''}
+ if(k==='acao')return (S.n[K(d,'a')]||'').trim()?'':'Registre a sua prática no campo acima antes de marcar.';
+ return '';
+}
+/* ---------- ouvir (voz) ---------- */
+let TTS=null,speaking=false;
+const SPK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const LISTEN={pal:1,ref:1,par:1,eq:1,acao:1,ora:1};
+const canSpeak=()=>!!TTS||('speechSynthesis' in window);
+function linesFor(d,k){
+ const x=byD[d];
+ switch(k){
+  case 'pal':return x.pausa?[x.vers,x.refl]:[x.t+'. Leitura: '+x.ref+'.',x.vers,x.hist];
+  case 'ref':return [x.refl].concat(x.ilus?['Para entender: '+x.ilus.t+'.',x.ilus.txt]:[]);
+  case 'par':return ['Na parede. Responda com sinceridade.'].concat(x.parede);
+  case 'eq':return [x.equipe];
+  case 'acao':return x.acao?['Prática do dia: '+x.acao.n+'.'].concat(x.acao.como):[];
+  case 'ora':return ['Oração.',x.oracao];
+  case 'tudo':return ['Dia '+x.d+'.'].concat(linesFor(d,'pal'),x.pausa?[]:linesFor(d,'ref'),linesFor(d,'par'),x.pausa?[]:linesFor(d,'eq'),linesFor(d,'ora'));
+ }return [];
+}
+const clean=t=>String(t).replace(/[“”]/g,'"').replace(/\(([A-Z0-9][^)]*\d)\)/g,'');
+function spkUI(on,k){speaking=on;document.querySelectorAll('[data-ouvir]').forEach(b=>{const me=on&&b.dataset.ouvir===k;b.innerHTML=me?'■ Parar':SPK+(b.dataset.ouvir==='tudo'?' Ouvir a devocional':' Ouvir');b.classList.toggle('on',me)})}
+function stopSpeak(){try{TTS&&TTS.stop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}spkUI(false)}
+function speak(k,d){
+ if(speaking){const was=document.querySelector('[data-ouvir].on');stopSpeak();if(was&&was.dataset.ouvir===k)return}
+ const L=linesFor(d,k).filter(Boolean).map(clean);if(!L.length)return;spkUI(true,k);
+ if(TTS){TTS.speak(L.map(t=>({text:t.slice(0,1900),language:'pt-BR',voice:S.cfg.tv||'airy'})),{rate:S.cfg.tr||1}).then(()=>spkUI(false)).catch(()=>{spkUI(false);fallbackSpeak(L,k)});return}
+ fallbackSpeak(L,k);
+}
+function bestVoice(){
+ const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[],pt=vs.filter(v=>/^pt[-_]?BR/i.test(v.lang)||/portugu[eê]s.*brasil/i.test(v.name));
+ const pool=pt.length?pt:vs.filter(v=>/^pt/i.test(v.lang));
+ const rank=v=>(/natural|neural|online/i.test(v.name)?40:0)+(/premium|enhanced|melhorad|aprimorad/i.test(v.name)?30:0)+(/francisca|thalita|luciana|google/i.test(v.name)?15:0)+(v.localService?0:5);
+ return pool.sort((a,b)=>rank(b)-rank(a))[0]||null;
+}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+function fallbackSpeak(L,k){
+ if(!('speechSynthesis' in window)){spkUI(false);return}
+ speechSynthesis.cancel();const v=bestVoice();
+ const parts=[];L.forEach(t=>(t.match(/[^.!?…]+[.!?…]+["”]?|[^.!?…]+$/g)||[t]).forEach(x=>{x=x.trim();if(x)parts.push(x)}));
+ parts.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=(S.cfg.tr||1)*(/\?$/.test(t)?.95:1);u.pitch=1;if(v)u.voice=v;if(i===parts.length-1)u.onend=()=>spkUI(false);u.onerror=e=>{if(e.error!=='interrupted')spkUI(false)};speechSynthesis.speak(u)});spkUI(true,k);
+}
+(async()=>{try{if(window.claude&&claude.use){const t=await claude.use('tts');if(t){TTS=t;try{t.onState(({state})=>{if(state==='idle')spkUI(false)})}catch(e){}route()}}}catch(e){}})();
+function nextOpen(d,k){const st=steps(byD[d]);const i=st.findIndex(s=>s[0]===k);for(let j=i+1;j<st.length;j++){if(!S.c[K(d,st[j][0])]){const el=$('s-'+st[j][0]);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}}const f=$('fin');if(f)f.scrollIntoView({behavior:'smooth',block:'center'})}
+
+/* ---------- som ---------- */
+let AC=null,OUT=null,live=[],tmo=[];
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();OUT=AC.createGain();OUT.gain.value=.55;OUT.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function base(){return (S.cfg.voz==='m'?48:60)+(S.cfg.aj||0)}
+function tone(m,t,dur,vol=.3){
+ const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),g2=AC.createGain();
+ o.type='triangle';o2.type='sine';o.frequency.value=hz(m);o2.frequency.value=hz(m)*2;g2.gain.value=.22;
+ o2.connect(g2);g2.connect(g);o.connect(g);g.connect(OUT);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(vol*.55,t+Math.max(.05,dur*.6));g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);live.push(o,o2);
+}
+function glide(m1,m2,t,dur,vol=.26){
+ const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.connect(g);g.connect(OUT);
+ o.frequency.setValueAtTime(hz(m1),t);o.frequency.exponentialRampToValueAtTime(hz(m2),t+dur);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.08);g.gain.setValueAtTime(vol,t+dur-.12);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.start(t);o.stop(t+dur+.05);live.push(o);
+}
+function click(t,strong){const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=strong?1320:880;o.connect(g);g.connect(OUT);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(strong?.18:.1,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.06);o.start(t);o.stop(t+.08);live.push(o)}
+function bell(t){tone(84,t,1.2,.18);tone(79,t+.12,1.4,.14)}
+function stopAll(){tmo.forEach(clearTimeout);tmo=[];live.forEach(o=>{try{o.stop()}catch(e){}});live=[];document.querySelectorAll('.tool [data-run]').forEach(b=>{b.textContent=b.dataset.idle;b.dataset.on=''})}
+const at=(fn,ms)=>tmo.push(setTimeout(fn,ms));
+const nm=m=>NOTE[((m%12)+12)%12];
+
+/* ---------- ferramentas ---------- */
+function mountTools(d){document.querySelectorAll('.tool').forEach(el=>{const t=byD[d].treinos[+el.dataset.j];TOOLS[t.tool.k](el,t.tool,d,+el.dataset.j)})}
+const finished=(d,j)=>{if(!S.c[K(d,'t'+j)])markStep(d,'t'+j,true)};
+const runBtn=(lab)=>`<button class="btn play" data-run data-idle="${lab}">${lab}</button>`;
+function toggleRun(btn,start){if(btn.dataset.on){stopAll();return}stopAll();btn.dataset.on='1';btn.textContent='Parar';start()}
+const TOOLS={
+ resp(el,c,d,j){
+  const tot=c.f.reduce((a,f)=>a+f[1],0)*c.c;
+  el.innerHTML=`<div class="tt"><span>Respiração guiada</span><span id="rc${j}">${c.c} ciclos · ${Math.round(tot/60*10)/10} min</span></div><div class="orb"><div class="ring"></div><div class="ball" id="rb${j}"></div><div class="txt"><div class="ph" id="rp${j}">Toque em começar</div><div class="cnt" id="rn${j}"></div></div></div><div class="ctr">${runBtn('Começar')}</div>`;
+  const b=el.querySelector('[data-run]'),ball=$('rb'+j),ph=$('rp'+j),cn=$('rn'+j),rc=$('rc'+j);
+  b.onclick=()=>toggleRun(b,()=>{
+   ac();let ms=300;
+   for(let cy=0;cy<c.c;cy++)for(const [lab,sec] of c.f){
+    const typ=/segure|sem ar/i.test(lab)?'h':/inspire|barriga|costelas|costas/i.test(lab)?'i':'o';
+    at(()=>{rc.textContent='Ciclo '+(cy+1)+' de '+c.c;ph.textContent=lab;ball.style.transitionDuration=sec+'s';ball.style.transform=typ==='i'?'scale(1)':typ==='o'?'scale(.55)':ball.style.transform;if(AC)tone(typ==='i'?76:typ==='h'?79:72,AC.currentTime,.25,.08)},ms);
+    for(let s=0;s<sec;s++)at(()=>cn.textContent=sec-s,ms+s*1000);
+    ms+=sec*1000;
+   }
+   at(()=>{ph.textContent='Muito bem!';cn.textContent='✓';ball.style.transform='scale(.55)';if(AC)bell(AC.currentTime);b.dataset.on='';b.textContent='De novo';finished(d,j)},ms);
+  });
+ },
+ cron(el,c,d,j){
+  const key=c.rec+':'+d+':'+j, gk='best:'+c.rec;
+  const best=()=>S.rec[gk];
+  el.innerHTML=`<div class="tt"><span>Cronômetro</span><span>${esc(c.txt)}</span></div><div class="clock" id="cl${j}">0,0 s</div><div class="ctr"><button class="btn play" id="cb${j}">Começar</button></div><div class="att" id="ca${j}"></div><div class="sub2" id="cbest${j}"></div>`;
+  const clk=$('cl'+j),btn=$('cb'+j),list=$('ca'+j),bst=$('cbest'+j);let t0=0,raf=0;
+  const att=()=>S.rec[key]||[];
+  const paint=()=>{const a=att(),m=Math.max(0,...a);list.innerHTML=a.map((v,i)=>`<span class="${v===m?'best':''}">${i+1}ª: ${v.toFixed(1).replace('.',',')} s</span>`).join('');const b=best();bst.textContent=b?`Sua melhor marca neste exercício: ${b.v.toFixed(1).replace('.',',')} s (Dia ${b.d})`:'Faça '+c.rep+' tentativas. A melhor fica guardada para você comparar.'};
+  paint();
+  btn.onclick=()=>{
+   if(!t0){ac();t0=performance.now();btn.textContent='Parar';const tick=()=>{clk.textContent=((performance.now()-t0)/1000).toFixed(1).replace('.',',')+' s';raf=requestAnimationFrame(tick)};tick();}
+   else{cancelAnimationFrame(raf);const v=(performance.now()-t0)/1000;t0=0;btn.textContent='Nova tentativa';
+    const a=att().concat(Math.round(v*10)/10).slice(-8);S.rec[key]=a;if(!best()||v>best().v)S.rec[gk]={v:Math.round(v*10)/10,d};persist();paint();if(a.length>=c.rep)finished(d,j)}
+  };
+ },
+ esc(el,c,d,j){
+  let tom=0;
+  el.innerHTML=`<div class="tt"><span>Teclado guiado · ${c.bpm} bpm</span><span id="et${j}"></span></div><div class="syl">${esc(c.s)}</div><div class="keys" id="ek${j}"></div><div class="tom" id="eo${j}"></div><div class="ctr"><button class="btn" id="em${j}" aria-label="Tom anterior">‹ tom</button>${runBtn('Tocar a série')}<button class="btn" id="ep${j}" aria-label="Próximo tom">tom ›</button><button class="btn" id="e1${j}">Só este tom</button></div><div class="sub2">${c.seqT?'Cante junto. A escalinha sobe meio tom a cada vez e depois desce de volta.':'Cante junto com as notas. A série sobe meio tom por vez'+(c.desce?' (aqui ela desce)':'')+'.'}</div>`;
+  const keys=$('ek'+j),info=$('eo'+j),et=$('et'+j),dir=c.desce?-1:1,step=60/c.bpm,TS=c.seqT||null;
+  const off=t=>TS?TS[t]:t;
+  const root=()=>base()+dir*off(tom);
+  const paint=(hi=-1)=>{keys.innerHTML=c.p.map((p,i)=>`<span class="${i===hi?'on':''}">${nm(root()+p)}</span>`).join('');info.textContent=(TS?'Vez ':'Tom ')+(tom+1)+' de '+c.n+' · começa em '+nm(root());et.textContent=c.stac?'notas curtas':'notas ligadas'};
+  paint();
+  const playTom=(t0,tm)=>{let t=t0;const r=base()+dir*off(tm);c.p.forEach((p,i)=>{const last=i===c.p.length-1,du=step*(last?2:(c.stac?.45:.98));tone(r+p,AC.currentTime+t,du);at(()=>{tom=tm;paint(i)},t*1000);t+=last?2*step:step});return t};
+  const b=el.querySelector('[data-run]');
+  b.onclick=()=>toggleRun(b,()=>{ac();let t=.15;const from=tom;for(let tm=from;tm<c.n;tm++){t=playTom(t,tm)+step}at(()=>{paint();b.dataset.on='';b.textContent='De novo';tom=0;paint();if(AC)bell(AC.currentTime);finished(d,j)},t*1000)});
+  $('e1'+j).onclick=()=>{stopAll();ac();const t=playTom(.1,tom);at(()=>paint(),t*1000)};
+  $('em'+j).onclick=()=>{stopAll();tom=Math.max(0,tom-1);paint()};
+  $('ep'+j).onclick=()=>{stopAll();tom=Math.min(c.n-1,tom+1);paint()};
+ },
+ sir(el,c,d,j){
+  el.innerHTML=`<div class="tt"><span>Sirene guiada</span><span id="si${j}">${c.n} vezes</span></div><div class="syl">${esc(c.s)}</div><div class="meter"><i id="sm${j}"></i></div><div class="ctr">${runBtn('Começar')}</div><div class="sub2">Siga o som ${c.desce?'descendo do agudo para o grave':'subindo e descendo'}, bem suave.</div>`;
+  const b=el.querySelector('[data-run]'),bar=$('sm'+j),inf=$('si'+j);
+  b.onclick=()=>toggleRun(b,()=>{ac();let t=.2;for(let r=0;r<c.n;r++){const lo=base()-2,hi=lo+c.ext;
+   if(c.desce)glide(hi,lo,AC.currentTime+t,c.dur);else{glide(lo,hi,AC.currentTime+t,c.dur/2,.24);glide(hi,lo,AC.currentTime+t+c.dur/2,c.dur/2,.24)}
+   at(()=>{inf.textContent=(r+1)+' de '+c.n;bar.style.transition='none';bar.style.width='0';requestAnimationFrame(()=>{bar.style.transition='width '+c.dur+'s linear';bar.style.width='100%'})},t*1000);t+=c.dur+1.6}
+   at(()=>{b.dataset.on='';b.textContent='De novo';bar.style.width='0';inf.textContent='Concluído ✓';finished(d,j)},t*1000)});
+ },
+ nota(el,c,d,j){
+  el.innerHTML=`<div class="tt"><span>Nota guia · ${c.seg} s cada</span><span id="ni${j}">${c.n} vezes</span></div><div class="syl" id="nn${j}">${esc(c.s)}</div><div class="meter"><i id="nm${j}"></i></div><div class="ctr">${runBtn('Começar')}</div><div class="sub2">Ouça a nota e cante junto, segurando até a barra encher.</div>`;
+  const b=el.querySelector('[data-run]'),bar=$('nm'+j),inf=$('ni'+j),nn=$('nn'+j);
+  b.onclick=()=>toggleRun(b,()=>{ac();let t=.2;for(let r=0;r<c.n;r++){const m=base()+4+(c.varia?c.varia[r%c.varia.length]:0);
+   tone(m,AC.currentTime+t,c.seg,.22);
+   at(()=>{inf.textContent=(r+1)+' de '+c.n+' · nota '+nm(m);bar.style.transition='none';bar.style.width='0';requestAnimationFrame(()=>{bar.style.transition='width '+c.seg+'s linear';bar.style.width='100%'})},t*1000);t+=c.seg+2}
+   at(()=>{b.dataset.on='';b.textContent='De novo';bar.style.width='0';inf.textContent='Concluído ✓';if(AC)bell(AC.currentTime);finished(d,j)},t*1000)});
+ },
+ pulso(el,c,d,j){
+  el.innerHTML=`<div class="tt"><span>Metrônomo · ${c.bpm} bpm</span><span id="pi${j}">${c.rep} séries</span></div><div class="syl">${esc(c.s)}</div><div class="dots" id="pd${j}">${Array.from({length:c.n},(_,i)=>`<i class="${i===c.n-1?'last':''}"></i>`).join('')}</div><div class="ctr">${runBtn('Começar')}</div><div class="sub2">Um pulso a cada bolinha. Entre as séries, 2 tempos de descanso.</div>`;
+  const b=el.querySelector('[data-run]'),dots=[...$('pd'+j).children],inf=$('pi'+j),st=60/c.bpm;
+  b.onclick=()=>toggleRun(b,()=>{ac();let t=.2;for(let r=0;r<c.rep;r++){for(let i=0;i<c.n;i++){click(AC.currentTime+t,i===0);at(()=>{inf.textContent='Série '+(r+1)+' de '+c.rep;dots.forEach((x,k)=>x.classList.toggle('on',k<=i))},t*1000);t+=st}t+=2*st}
+   at(()=>{b.dataset.on='';b.textContent='De novo';dots.forEach(x=>x.classList.remove('on'));inf.textContent='Concluído ✓';if(AC)bell(AC.currentTime);finished(d,j)},t*1000)});
+ },
+ passos(el,c,d,j){
+  const tot=c.f.reduce((a,f)=>a+f[1],0);
+  el.innerHTML=`<div class="tt"><span>Guia passo a passo</span><span id="pi2${j}">${c.f.length} passos · ${Math.ceil(tot/60)} min</span></div><div class="syl" id="ps${j}" style="font-size:30px;min-height:76px;display:grid;place-items:center">Toque em começar</div><div class="clock" id="pc${j}" style="font-size:44px"></div><div class="meter"><i id="pm${j}"></i></div><div class="ctr">${runBtn('Começar')}</div>`;
+  const b=el.querySelector('[data-run]'),ps=$('ps'+j),pc=$('pc'+j),pm=$('pm'+j),pi=$('pi2'+j);
+  b.onclick=()=>toggleRun(b,()=>{ac();let ms=200,el2=0;c.f.forEach(([lab,sec],k)=>{
+   at(()=>{ps.textContent=lab;pi.textContent='Passo '+(k+1)+' de '+c.f.length;if(AC)tone(76,AC.currentTime,.25,.08)},ms);
+   for(let x=0;x<sec;x++)at(()=>{pc.textContent=(sec-x)+'s';pm.style.width=((el2+x)/tot*100)+'%'},ms+x*1000);
+   ms+=sec*1000;el2+=sec});
+   at(()=>{ps.textContent='Corpo pronto!';pc.textContent='✓';pm.style.width='100%';if(AC)bell(AC.currentTime);b.dataset.on='';b.textContent='De novo';finished(d,j)},ms)});
+ },
+ niv(el,c,d,j){
+  const LV=[['ini','Iniciante'],['int','Intermediário'],['ava','Avançado']];
+  const draw=()=>{const lv=S.cfg.nivel||'ini',e=c.niveis[lv];
+   el.innerHTML=`<div class="tt"><span>Escolha o seu nível</span><span>${e.tons} vezes</span></div><div class="seg lvsel" role="group" aria-label="Nível" style="display:flex;margin-bottom:12px">${LV.map(([k,l])=>`<button data-lv="${k}" aria-pressed="${k===lv}" style="flex:1">${l}</button>`).join('')}</div><p style="margin:0 0 4px;font-weight:800;font-size:18px">${esc(e.n)}</p><p style="margin:0 0 6px;color:var(--soft);font-size:15px">${esc(e.por)}</p><div class="tool" style="border:0;background:none;padding:6px 0 0" id="nv${j}"></div>`;
+   const seq=[];const up=Math.ceil(e.tons/2);for(let i=0;i<up;i++)seq.push(i);for(let i=e.tons-up-1;i>=0;i--)seq.push(i);
+   TOOLS.esc($('nv'+j),{p:e.p,s:e.s,bpm:e.bpm,n:e.tons,stac:e.stac,seqT:seq},d,j);
+   el.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{stopAll();S.cfg.nivel=b.dataset.lv;persist();draw()});
+  };draw();
+ },
+ tempo(el,c,d,j){
+  el.innerHTML=`<div class="tt"><span>Tempo do exercício</span><span>${c.min} min</span></div><div class="clock" id="tc${j}">${c.min}:00</div><div class="ctr">${runBtn('Começar')}</div>`;
+  const b=el.querySelector('[data-run]'),clk=$('tc'+j);
+  b.onclick=()=>toggleRun(b,()=>{ac();const T=c.min*60;for(let s=0;s<=T;s++)at(()=>{const r=T-s;clk.textContent=Math.floor(r/60)+':'+pad(r%60)},s*1000);
+   at(()=>{if(AC)bell(AC.currentTime);b.dataset.on='';b.textContent='De novo';finished(d,j)},T*1000)});
+ }
+};
+
+/* ---------- capa e apresentação ---------- */
+const WA='https://wa.me/5515997822627?text=Ol%C3%A1!%20Vim%20pelo%20Devocional%20do%20Cantor%20e%20quero%20falar%20sobre%20eventos%2C%20workshops%20ou%20direcionamento%20vocal.';
+function viewCapa(){
+ const started=!!S.inicio;
+ return `<div class="capa">
+ <section class="chero"><div class="csky"></div>
+  <div class="cin"><div class="cbadge"><img class="clogo" src="logo.png" alt="Keila Chrischner"><div class="capr">apresenta</div>
+   <h1 class="ctit"><span>DEVOCIONAL</span><small>DO CANTOR</small></h1>
+   <p class="ctag">Cante com <b>propósito</b>. Adore com <b>excelência</b>.</p></div>
+   <img class="cfoto" src="keila.webp" alt="Keila Chrischner sorrindo e apontando com um microfone">
+  </div></section>
+ <section class="cbody">
+  <h2>Quem é Keila Chrischner</h2>
+  <p>Keila começou a cantar aos 8 anos. A voz era forte, “ardida”, gritada, e muita gente ria dela por isso. No coral, ela foi chamada para fazer um solo, mas a cantora responsável disse que ela não tinha capacidade. Keila não cantou o solo e guardou aquela frase como uma sentença: cantar não era para ela.</p>
+  <p>Foram três anos longe do canto. Ela dançou, fez teatro, continuou na arte, mas a voz ficou calada. Até que Deus a trouxe de volta. Ela se lembrou de uma palavra que o pastor Amarildo tinha lançado na casa dela, quando ainda era adolescente: ela alcançaria multidões através da sua voz.</p>
+  <blockquote>A menina que ouviu “você não tem capacidade” descobriu que Deus chama e também capacita quem se dispõe a se preparar.</blockquote>
+  <p>As portas foram se abrindo, e Keila fez a parte dela. Estudou fisiologia vocal, a prática dos exercícios vocais, interpretação, inclusive de música popular, e buscou aulas particulares, sempre com um objetivo: desenvolver a voz com excelência.</p>
+  <p>Há mais de 20 anos ela dá aulas de canto, com muito amor e entrega. O que ela mais ama é estar perto dos alunos, conhecer cada história e cada necessidade. Ao longo desse caminho, ajudou ministérios de louvor e grupos em vários lugares do mundo, com direcionamento vocal, divisão de vozes e organização vocal das equipes.</p>
+  <h2>Por que este devocional existe</h2>
+  <p>Foi olhando para as dificuldades dos alunos que Keila criou o Devocional do Cantor. Ele une as duas coisas mais importantes para quem serve no ministério de louvor:</p>
+  <div class="cpil"><div><b>Prática espiritual</b>Todos os dias, tempo na Palavra de Deus, com leitura, reflexão e oração. É a Palavra que nos guia em todas as áreas da vida, não só no canto.</div>
+  <div><b>Prática técnica</b>Todos os dias, exercícios vocais que ativam musculatura, espaços, ressonâncias e sonoridades, para você desenvolver a sua voz de forma saudável e direcionada.</div></div>
+  <h2>Como funciona</h2>
+  <ul class="clist"><li>No devocional completo, um dia por vez: o próximo libera à meia-noite, depois que você conclui o anterior.</li><li>História bíblica em ordem cronológica, reflexão e uma comparação do dia a dia.</li><li>“Na parede”: perguntas sinceras para você encarar.</li><li>Quatro exercícios vocais guiados, com cronômetro e teclado, e uma prática para a sua vida.</li><li>Atividades para fixar a Palavra, pontos, níveis e bônus em vídeo como prêmio pela constância.</li></ul>
+  <div class="cwa"><div><h3>Leve a Keila até o seu ministério</h3><p>Eventos, workshops e direcionamento vocal para o seu grupo de louvor. Fale com a equipe da Keila pelo WhatsApp: <b>(15) 99782-2627</b>.</p><a class="cta gold" href="${WA}" target="_blank" rel="noopener">Falar no WhatsApp</a></div><img src="qr_whatsapp.png" alt="QR code do WhatsApp da equipe da Keila Chrischner"></div>
+  <div class="cgo"><button class="cta gold" id="seguir">Seguir para a minha devocional →</button></div>
+ </section></div>`;
+}
+
+/* ---------- bônus: encontros em vídeo ---------- */
+const bonusOpen=()=>review()?BON.length:Math.floor(Object.keys(S.done).length/7);
+const bst=n=>{S.b[n]=S.b[n]||{p:{},c:{},ok:false};S.b[n].p=S.b[n].p||{};S.b[n].c=S.b[n].c||{};return S.b[n]};
+function bonusTeaser(){
+ if(!BON.length)return '';
+ const ok=Object.values(S.b).filter(b=>b&&b.ok).length;
+ return `<section class="card bt"><div><div class="k">Bônus</div><h2>Encontros com a Keila</h2><p>${BON.length} devocionais em vídeo. Cada encontro traz o vídeo, a história, o desafio vocal e a reflexão ligados a ele. É o seu prêmio pela constância: a cada 7 dias concluídos, um novo encontro é liberado. Você já liberou ${Math.min(bonusOpen(),BON.length)}${ok?' e concluiu '+ok:''}.</p><a class="cta gold" href="#bonus">Ver os encontros</a></div><div class="mz">${[1,11,21].map(n=>`<img src="v/dia${n}.jpg" alt="" loading="lazy">`).join('')}</div></section>`;
+}
+function viewBonusList(){
+ let h=`<div class="dbar"><div class="x"><a class="btn" href="#inicio">‹ Início</a><span style="font-weight:800">Bônus</span></div></div>`;
+ h+=`<div class="dt"><div class="k">Bônus · ${BON.length} encontros</div><h2>Encontros com a Keila</h2><p class="ref" style="max-width:40em">Devocionais em vídeo, cada um com a sua própria história, desafio vocal e reflexão. A cada 7 dias concluídos da devocional, você ganha um novo encontro. Liberados: ${Math.min(bonusOpen(),BON.length)} de ${BON.length}.</p></div><div class="bgrid">`;
+ const open=bonusOpen(),dn=Object.keys(S.done).length;
+ h+=BON.map((b,i)=>i>=open?`<div class="bc lk"><img src="v/dia${b.dia}.jpg" alt="" loading="lazy"><div class="lock">Encontro ${b.dia}<br>Conclua mais ${(i+1)*7-dn} dias</div></div>`:`<a class="bc" href="#bonus-${b.dia}"><img src="v/dia${b.dia}.jpg" alt="" loading="lazy"><div class="ov"><div class="n">ENCONTRO ${b.dia}</div><div class="t">${esc(b.titulo)}</div></div>${S.b[b.dia]&&S.b[b.dia].ok?'<span class="ok" aria-label="concluído">✓</span>':''}</a>`).join('');
+ return h+`</div>`;
+}
+function viewBonus(n){
+ const b=byB[n]; if(!b)return viewBonusList();
+ const ids=BON.map(x=>x.dia), i=ids.indexOf(n);
+ if(i>=bonusOpen())return `<div class="lockv"><h2>Encontro ${n} bloqueado</h2><p>Conclua mais ${(i+1)*7-Object.keys(S.done).length} dias da devocional para liberar este encontro.</p><a class="btn" href="#bonus">Voltar aos encontros</a></div>`;
+ const s=bst(n), pv=ids[i-1], nx=i+1<bonusOpen()?ids[i+1]:0;
+ let h=`<div class="dbar"><div class="x"><a class="btn" href="#bonus">‹ Encontros</a><span style="font-weight:800">Encontro ${n} de ${BON.length}</span></div></div>`;
+ h+=`<div class="dt"><div class="k">Bônus · Encontro ${n}${b.palavra?' · Palavra-chave: '+esc(b.palavra):''}</div><h2>${esc(b.titulo)}</h2></div><div class="flow">`;
+ h+=`<section class="sec"><video controls playsinline preload="metadata" poster="v/dia${n}.jpg" src="v/dia${n}.mp4"></video></section>`;
+ if(b.frase||b.verso)h+=`<section class="sec">${b.frase?`<blockquote>${esc(b.frase)}</blockquote>`:''}${b.verso?`<p><i>“${esc(b.verso.texto)}”</i> <b>${esc(b.verso.ref)}</b></p>`:''}</section>`;
+ (b.secoes||[]).forEach(c=>{
+  h+=`<section class="sec${c.tipo==='oracao'?' pray':''}"><div class="sh"><h3>${esc(c.titulo||c.rotulo)}${c.titulo?`<span class="ty">${esc(c.rotulo)}</span>`:''}</h3></div>${(c.texto||[]).map(p=>`<p${c.tipo==='oracao'?' class="o"':''}>${esc(p)}</p>`).join('')}${c.lista?`<ul class="lst">${c.lista.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}${c.destaque?`<div class="dest">${esc(c.destaque)}</div>`:''}</section>`;
+ });
+ if(b.desafio){const z=b.desafio;
+  h+=`<section class="sec"><div class="sh"><h3>${esc(z.titulo)}${z.subtitulo?`<span class="ty">${esc(z.subtitulo)}</span>`:''}</h3></div>${z.intro?`<p>${esc(z.intro)}</p>`:''}${z.passos.map((p,k)=>`<button class="passo" data-bp="${k}" aria-pressed="${!!s.p[k]}"><span class="c">${s.p[k]?'✓':k+1}</span><span><b>${esc(p.t)}</b><ul>${p.itens.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></span></button>`).join('')}${z.nota?`<div class="dest">${esc(z.nota)}</div>`:''}</section>`;}
+ if(b.perguntas&&b.perguntas.length)h+=`<section class="sec"><div class="sh"><h3>Sua reflexão</h3></div>${b.perguntas.map((q,k)=>`<label class="ta"><span>${esc(q)}</span><textarea data-bn="${k}" placeholder="Escreva aqui…">${esc(S.n['b'+n+'-'+k]||'')}</textarea><span class="svd" id="bsv${k}"></span></label>`).join('')}</section>`;
+ if(b.compromisso)h+=`<section class="sec"><div class="sh"><h3>${esc(b.compromissoTitulo||'Meu compromisso')}</h3></div>${b.compromisso.map((c,k)=>`<button class="passo" data-bc="${k}" aria-pressed="${!!s.c[k]}"><span class="c">${s.c[k]?'✓':''}</span><span>${esc(c)}</span></button>`).join('')}</section>`;
+ if(b.lembre)h+=`<section class="sec"><div class="sh"><h3>${esc(b.lembreTitulo||'Lembre-se')}</h3></div><ul class="lst">${b.lembre.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></section>`;
+ if(b.extra)h+=`<section class="sec"><div class="sh"><h3>${esc(b.extraTitulo||'Desafio extra')}</h3></div><p>${esc(b.extra)}</p></section>`;
+ if(b.versiculo)h+=`<section class="sec"><blockquote>“${esc(b.versiculo.texto)}”</blockquote><p><b>${esc(b.versiculo.ref)}</b></p></section>`;
+ if(b.palavra)h+=`<div class="kw"><small>Palavra-chave</small><div>${esc(b.palavra)}</div><p>${esc(b.fechamento||'')}</p></div>`;
+ h+=`<div class="fin${s.ok?' ok':''}"><h3>${s.ok?'Encontro concluído':'Concluir o encontro'}</h3><p>${s.ok?'Glória a Deus!':'Quando terminar o vídeo e as atividades, marque aqui.'}</p><button class="cta${s.ok?' gold':''}" id="bfin">${s.ok?'Concluído ✓':'Concluir encontro'}</button></div></div>`;
+ h+=`<div class="dnav"><a class="btn" href="#bonus-${pv}" ${pv?'':'style="visibility:hidden"'}>‹ Encontro ${pv||''}</a><a class="btn" href="#bonus-${nx}" ${nx?'':'style="visibility:hidden"'}>Encontro ${nx||''} ›</a></div>`;
+ return h;
+}
+
+/* ---------- celebração ---------- */
+function party(d){
+ const x=byD[d],p=$('party'),box=$('pbox');
+ $('ptit').textContent='Dia '+d+' concluído';
+ $('ptxt').textContent='Não esqueça a prática de hoje: '+(x.acao?x.acao.n:'')+'.'+(d<LIVRES?' O Dia 2 já está aberto pra você.':' Você concluiu os 2 dias grátis.');
+ box.querySelectorAll('.note').forEach(n=>n.remove());
+ for(let i=0;i<14;i++){const n=document.createElement('span');n.className='note';n.textContent=['♪','♫','♩','♬'][i%4];n.style.left=(5+Math.random()*90)+'%';n.style.animationDelay=(Math.random()*.9)+'s';box.appendChild(n)}
+ p.classList.add('on');$('pclose').focus();
+ if(ac()){const t=AC.currentTime;[60,64,67,72].forEach((m,i)=>tone(m+12,t+i*.12,.9,.16))}
+}
+$('pclose').onclick=()=>{$('party').classList.remove('on');go('#inicio')};
+
+/* ---------- rotas e eventos ---------- */
+let want='',lastH='',capaSeen=true;
+function go(href){want=href;lastH='';try{if(location.hash!==href)location.hash=href}catch(e){}setTimeout(()=>{if(lastH!==href)route()},60)}
+function route(){
+ stopAll();try{stopSpeak()}catch(e){}for(const k in fills)delete fills[k];
+ const h=(want&&want!==location.hash)?want:location.hash; want='';lastH=h; const m=/^#dia-(\d+)$/.exec(h), mm=/^#mes-(\d+)$/.exec(h);
+ if(h==='#capa'||!capaSeen){if(curView==='capa'&&$('view').querySelector('.capa'))return;curView='capa';$('view').innerHTML=viewCapa();$('top').style.display='none';window.scrollTo(0,0);return}
+ if(!codeOk()){curView='login';$('top').style.display='none';$('view').innerHTML=viewCode();return}
+ $('top').style.display='';
+ const bm=/^#bonus(?:-(\d+))?$/.exec(h);
+ if(bm){curView='bonus';curD=bm[1]?+bm[1]:0;$('view').innerHTML=curD?viewBonus(curD):viewBonusList();window.scrollTo(0,$('view').offsetTop-10)}
+ else if(m){curView='dia';curD=+m[1];shownMonth=monthOf(curD).m;$('view').innerHTML=viewDia(curD);if(byD[curD]&&unlocked(curD))mountTools(curD);window.scrollTo(0,$('view').offsetTop-10)}
+ else{curView='inicio';if(mm)shownMonth=Math.min(12,Math.max(1,+mm[1]));else if(S.inicio)shownMonth=monthOf(Math.max(1,curDay())).m;viewInicio();}
+ header();
+}
+window.addEventListener('hashchange',()=>route());
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;
+ if(t.id==='seguir'){capaSeen=true;curView='';go('#inicio');return}
+ if(t.id==='start'){ac();S.inicio=today();persist();go('#dia-1');return}
+ if(t.tagName==='A'){const hr=t.getAttribute('href')||'';if(/^#[a-z0-9-]+$/i.test(hr)){e.preventDefault();if(t.getAttribute('aria-disabled')==='true')return;go(hr);return}}
+ if(t.id==='reset'){S={c:{},n:{},done:{},ck:{},q:{},vz:{},redo:{},b:{},rec:S.rec,cfg:S.cfg,inicio:today()};persist();route();return}
+ if(t.dataset.m){shownMonth=+t.dataset.m;history.replaceState(null,'','#mes-'+shownMonth);viewInicio();drawStaff();return}
+ if(t.dataset.voz){S.cfg.voz=t.dataset.voz;S.cfg.aj=0;persist();viewInicio();return}
+ if(t.dataset.aj){S.cfg.aj=Math.max(-5,Math.min(5,(S.cfg.aj||0)+ +t.dataset.aj));persist();$('ajv').textContent=nm(base());if(ac())tone(base(),AC.currentTime,.8);return}
+ if(t.dataset.tv){S.cfg.tv=t.dataset.tv;persist();t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
+ if(t.dataset.tr){S.cfg.tr=+t.dataset.tr;persist();t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
+ if(t.id==='tvex'){const L=['Hoje é dia de encarar a verdade.','Você pegou a música antes do ensaio, ou só na hora de cantar?','Deus não procura apenas vozes bonitas. Ele procura corações disponíveis.'];stopSpeak();if(TTS)TTS.speak(L.map(x=>({text:x,language:'pt-BR',voice:S.cfg.tv||'airy'})),{rate:S.cfg.tr||1}).catch(()=>fallbackSpeak(L,'ex'));else fallbackSpeak(L,'ex');return}
+ if(t.dataset.redo){const d=+t.dataset.redo;if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Toque de novo para confirmar: apagar e refazer';return}
+  for(const k of Object.keys(S.c))if(k.startsWith(d+'-'))delete S.c[k];for(const k of Object.keys(S.n))if(k.startsWith(d+'-'))delete S.n[k];delete S.q[d];delete S.ck[d];
+  S.redo[d]=1;persist();go('#dia-'+d);return}
+ if(t.id==='ouvir'){if(ac()){const b0=base();[0,2,4,5,7].forEach((p,i)=>tone(b0+p,AC.currentTime+i*.35,.5))}return}
+ if(curView==='bonus'&&curD){const n=curD,s=bst(n);
+  if(t.dataset.bp!=null){const k=t.dataset.bp;s.p[k]=!s.p[k];t.setAttribute('aria-pressed',s.p[k]);t.querySelector('.c').textContent=s.p[k]?'✓':(+k+1);persist();return}
+  if(t.dataset.bc!=null){const k=t.dataset.bc;s.c[k]=!s.c[k];t.setAttribute('aria-pressed',s.c[k]);t.querySelector('.c').textContent=s.c[k]?'✓':'';persist();return}
+  if(t.id==='bfin'){s.ok=!s.ok;persist();$('view').innerHTML=viewBonus(n);return}
+ }
+ if(curView!=='dia')return;
+ const d=curD;
+ if(t.dataset.ouvir){speak(t.dataset.ouvir,d);return}
+ if(t.dataset.step){const k=t.dataset.step,on=!S.c[K(d,k)];if(on){const m=needText(d,k);if(m){$('m-'+k).textContent=m;const ta=$('s-'+k).querySelector('textarea');if(ta)ta.focus();return}$('m-'+k).textContent=''}markStep(d,k,on);if(on)nextOpen(d,k);return}
+ if(t.dataset.o!=null){const i=+t.dataset.qi,f=byD[d].fix[i],j=+t.dataset.o,right=f.k==='vf'?(j===0)===f.v:j===f.ok;t.classList.add(right?'right':'wrong');setTimeout(()=>t.classList.remove('wrong'),700);quizAnswer(d,i,right);return}
+ if(t.dataset.w!=null){const i=+t.dataset.qi,f=byD[d].fix[i];fills[i]=fills[i]||[];if(fills[i].length>=f.resp.length)return;fills[i].push(f.ops[+t.dataset.w]);t.disabled=true;
+  const sl=$('q-'+i).querySelectorAll('.slot');fills[i].forEach((w,k)=>sl[k].textContent=w);
+  if(fills[i].length===f.resp.length){const right=fills[i].every((w,k)=>w===f.resp[k]);if(!right)setTimeout(()=>{fills[i]=[];sl.forEach(s=>s.innerHTML='&nbsp;');$('q-'+i).querySelectorAll('.chip').forEach(c=>c.disabled=false)},900);quizAnswer(d,i,right)}return}
+ if(t.dataset.slot){const [i]=t.dataset.slot.split('-').map(Number);if((S.q[d]||{})[i]&&S.q[d][i].ok)return;fills[i]=[];$('q-'+i).querySelectorAll('.slot').forEach(s=>s.innerHTML='&nbsp;');$('q-'+i).querySelectorAll('.chip').forEach(c=>c.disabled=false);return}
+ if(t.dataset.wq!=null){const j=t.dataset.wq,key=K(d,'par'+j),on=!S.c[key];if(on)S.c[key]=true;else delete S.c[key];t.setAttribute('aria-pressed',on);t.querySelector('.c').textContent=on?'✓':'';persist();
+  if(byD[d].parede.every((_,i)=>S.c[K(d,'par'+i)])&&!S.c[K(d,'par')])markStep(d,'par',true);return}
+ if(t.dataset.ck!=null){S.ck[d]=S.ck[d]||{};S.ck[d][t.dataset.ck]=+t.dataset.v;persist();t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));$('score').textContent=scoreTxt(byD[d],d);
+  if(Object.keys(S.ck[d]).length===byD[d].checkin.length&&!S.c[K(d,'chk')])markStep(d,'chk',true);return}
+ if(t.id==='finish'&&(!S.done[d]||S.redo[d])){if(S.done[d]){S.vz[d]=(S.vz[d]||1)+1;delete S.redo[d]}S.done[d]=S.done[d]||today();persist();const f=$('fin');f.classList.add('ok');f.querySelector('h3').textContent='Dia '+d+' concluído';$('fint').textContent='Glória a Deus!';t.textContent='Dia concluído ✓';header();party(d);return}
+});
+document.addEventListener('change',e=>{if(e.target.id==='rev'){revOn=e.target.checked;route()}});
+let nt={};
+document.addEventListener('input',e=>{const bt=e.target.closest('textarea[data-bn]');if(bt&&curView==='bonus'){const k=bt.dataset.bn;S.n['b'+curD+'-'+k]=bt.value;persist();const sv=$('bsv'+k);sv.textContent='Salvo ✓';clearTimeout(nt['b'+k]);nt['b'+k]=setTimeout(()=>sv.textContent='',1400);return}
+ const ta=e.target.closest('textarea[data-n]');if(!ta||curView!=='dia')return;const j=ta.dataset.n;S.n[K(curD,j)]=ta.value;persist();const s=$('sv'+j);s.textContent='Salvo ✓';clearTimeout(nt[j]);nt[j]=setTimeout(()=>s.textContent='',1400)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('party').classList.remove('on')});
+setInterval(()=>{if(curView==='inicio'&&S.inicio){const was=$('pnum').textContent;header();if(was!==$('pnum').textContent)viewInicio()}},60000);
+route();
+}
+
+/* ---------- código de acesso (aula da Ensinio) ---------- */
+const ACESSO='',CODEKEY='dc-acesso-ok';
+function codeOk(){return true;if(typeof isOwner!=='undefined'&&isOwner)return true;try{return localStorage.getItem(CODEKEY)===ACESSO}catch(e){return true}}
+function viewCode(msg){return `<section class="card login"><h2>Entre na sua devocional</h2><p class="sectd">Digite o código de acesso que está na aula da devocional, dentro da Ensinio. Você só precisa fazer isso uma vez neste aparelho.</p>
+ <form id="cform"><label>Código de acesso<input type="text" id="ccod" autocomplete="off" autocapitalize="characters" required></label>
+ <p class="lmsg" id="cmsg">${(msg||"")}</p><button class="cta gold" type="submit">Entrar</button></form>
+ <p class="sectd" style="margin-top:12px">Seu progresso fica salvo neste aparelho. Use sempre o mesmo celular ou computador.</p></section>`}
+document.addEventListener('submit',e=>{if(e.target.id!=='cform')return;e.preventDefault();
+ const v=document.getElementById('ccod').value.trim().toUpperCase();
+ if(v!==ACESSO){document.getElementById('cmsg').textContent='Código incorreto. Ele está na aula da devocional, dentro da Ensinio.';return}
+ try{localStorage.setItem(CODEKEY,v)}catch(err){}
+ document.getElementById('top').style.display='';route();});
+</script>
+</body>
+</html>
+
