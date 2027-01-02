@@ -12,7 +12,7 @@ h1{font:800 clamp(28px,7vw,38px)/1.1 Montserrat,sans-serif;color:#fff;margin:22p
 form{background:#fffaf0;border-radius:18px;padding:22px 18px}
 label,legend{display:block;font-weight:600;margin:0 0 6px;padding:0}
 .f{margin:0 0 20px;border:0;padding:0;min-width:0}
-input[type=text],input[type=tel],textarea{width:100%;font:16px Inter,sans-serif;padding:13px 14px;border:1.5px solid #d9bd86;border-radius:12px;background:#fff;color:#2a1609}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:16px Inter,sans-serif;padding:13px 14px;border:1.5px solid #d9bd86;border-radius:12px;background:#fff;color:#2a1609}
 textarea{min-height:84px;resize:vertical}
 input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #d29a3f;outline-offset:2px}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
@@ -31,6 +31,7 @@ button:disabled{opacity:.6}
 <form id="f">
 <div class="f"><label for="nome">Nome completo</label><input id="nome" type="text" name="entry.405755984" autocomplete="name" required></div>
 <div class="f"><label for="tel">Telefone / WhatsApp (com DDD)</label><input id="tel" type="tel" name="entry.1187848780" autocomplete="tel" minlength="8" required></div>
+<div class="f"><label for="em">E-mail</label><input id="em" type="email" name="entry.622898305" autocomplete="email" inputmode="email" maxlength="120" required></div>
 <div class="duo">
 <div class="f"><label for="cid">Cidade</label><input id="cid" type="text" name="entry.1896435201" autocomplete="address-level2" required></div>
 <div class="f"><label for="est">Estado</label><input id="est" type="text" name="entry.286225673" autocomplete="address-level1" required></div>
@@ -50,7 +51,7 @@ button:disabled{opacity:.6}
 <div class="f"><label for="apr">O que você quer aprender?</label><input id="apr" type="text" name="entry.735349231" required></div>
 <div class="f"><label for="dor">Qual é a sua maior dor hoje ao cantar?</label><textarea id="dor" name="entry.1247251923" placeholder="O que mais te trava?" required></textarea></div>
 <button id="b" type="submit">Continuar para o pagamento</button>
-<p class="p">Suas respostas ficam com a Keila e a equipe, para direcionar você e falar sobre a sua inscrição pelo WhatsApp.</p>
+<p class="p">Suas respostas ficam com a Keila e a equipe, para direcionar você falar sobre a sua inscrição e enviar os lembretes das aulas por WhatsApp e e-mail. Se quiser parar de receber, é só avisar.</p>
 </form>
 <section id="ok" aria-live="polite"><h2>Recebi suas respostas!</h2><p>Você está indo para o pagamento. Se não abrir sozinho, toque no botão.</p><a href="https://keilachrischner.ensinio.com/payment/g/UtVQ4sW3L4fZL">Ir para o pagamento</a></section>
 </main>
